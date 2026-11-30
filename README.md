@@ -28,7 +28,7 @@ Vidakai Studio designs and builds websites and web apps for a wide range of busi
 
 ## About this site
 
-- **Fast:** mobile Lighthouse scores of Performance 96+, Accessibility 100 and SEO 100, with 112 kB of first-load JavaScript. Every page is static.
+- **Fast:** every page is static, with 124 kB of first-load JavaScript on the home page. Motion respects reduced-motion settings.
 - **Accessible:** WCAG AA contrast, keyboard navigation, a skip link, and support for reduced-motion settings
 - **RTL-ready:** the layout is built so an Arabic version can be added without a redesign
 - **Contact form:** Zod validation, HTML-escaped email content, a honeypot field and rate limiting, covered by tests
@@ -36,7 +36,7 @@ Vidakai Studio designs and builds websites and web apps for a wide range of busi
 
 ## Tech stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Zod · Nodemailer · Vercel
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Lenis · Zod · Nodemailer · Vercel
 
 ## Run locally
 

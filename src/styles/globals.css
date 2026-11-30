@@ -1,247 +1,277 @@
 @import "tailwindcss";
+@import "./site.css";
+@import "./home.css";
+@import "./work.css";
 
-/* Drawing Set tokens. Dark only. See DESIGN.md. */
+/* Vidakai Studio. Tokens and base. See DESIGN.md.
+   Desktop is drawn on a 1440px canvas: from 1024px up, 1rem = 1/90 of the viewport width
+   (16px at 1440), so every size written in rem scales with the window. */
 @theme {
-  --color-ink: oklch(0.165 0.01 255);
-  --color-ink-raised: oklch(0.205 0.012 255);
-  --color-ink-sheet: oklch(0.235 0.012 255);
-  --color-line: oklch(0.96 0.005 255 / 0.1);
-  --color-line-strong: oklch(0.96 0.005 255 / 0.22);
-  --color-fg: oklch(0.95 0.005 255);
-  --color-fg-2: oklch(0.8 0.01 255);
-  --color-fg-3: oklch(0.68 0.012 255);
-  --color-redline: oklch(0.7 0.17 38);
-  --color-redline-deep: oklch(0.64 0.17 36);
-  --color-on-redline: oklch(0.165 0.01 255);
-  --color-error: oklch(0.76 0.14 15);
-  --color-success: oklch(0.8 0.12 155);
+  --color-ground: #b8b4ae;
+  --color-ground-deep: #aaa59e;
+  --color-ink: #6e1f13;
+  --color-light: #efede9;
+  --color-light-2: #c9c6c1;
+  --color-accent: #2d6e7e;
+  --color-error: #6e1f13;
 
-  --font-sans: var(--font-readex), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-readex), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Motion. Names describe the feel, not where they are used. */
+  --ease-out: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --ease-snap: cubic-bezier(1, 0, 0, 1);
+  --ease-glide: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --bg: var(--color-ground);
+  --fg: var(--color-ink);
+  --fg-soft: color-mix(in srgb, var(--fg) 55%, transparent);
+  --rule: color-mix(in srgb, var(--fg) 35%, transparent);
+  --gutter: 0.375rem;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
-    background: var(--color-ink);
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    font-size: 16px;
+    background: var(--color-ground);
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 40%, transparent) var(--color-ground);
   }
+  @media (min-width: 1024px) {
+    html {
+      font-size: calc(100vw / 90);
+    }
+    :root {
+      --gutter: 0.375rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    :root {
+      --gutter: 1rem;
+    }
+  }
+
   body {
-    background: var(--color-ink);
-    color: var(--color-fg);
+    background: var(--bg);
+    color: var(--fg);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.9s var(--ease-glide),
+      color 0.9s var(--ease-glide);
   }
+  body[data-tone="ink"] {
+    --bg: var(--color-ink);
+    --fg: var(--color-light);
+  }
+  body[data-tone="accent"] {
+    --bg: var(--color-accent);
+    --fg: var(--color-light);
+  }
+
   ::selection {
-    background: var(--color-redline);
-    color: var(--color-on-redline);
+    background: var(--fg);
+    color: var(--bg);
   }
   :focus-visible {
-    outline: 2px solid var(--color-redline);
+    outline: 1px solid currentColor;
     outline-offset: 3px;
   }
   a {
-    text-underline-offset: 0.2em;
+    color: inherit;
+    text-decoration: none;
   }
-  input,
-  textarea {
-    caret-color: var(--color-redline);
+  button {
+    cursor: pointer;
   }
   h1,
   h2,
   h3 {
-    text-wrap: balance;
+    font-weight: 400;
   }
   p {
     text-wrap: pretty;
   }
-  /* Arabic: Archivo has no Arabic glyphs; use Readex Pro and drop tracking. */
-  :lang(ar) {
-    --font-display: var(--font-readex), ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: 0 !important;
-  }
-  :lang(ar) :is(h1, h2, h3) {
-    line-height: 1.3 !important;
-  }
-  html {
-    scrollbar-color: var(--color-line-strong) var(--color-ink);
+  img {
+    max-width: 100%;
   }
 }
 
-@utility font-display-wide {
-  font-family: var(--font-display);
-  font-variation-settings: "wdth" 112;
-  font-weight: 600;
-}
+/* ---------- type */
 
-/* Hairline sheet frame with corner registration ticks. */
-@utility sheet-frame {
-  position: relative;
-  border: 1px solid var(--color-line);
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    pointer-events: none;
-    border-color: var(--color-line-strong);
-    border-style: solid;
-  }
-  &::before {
-    inset-block-start: -1px;
-    inset-inline-start: -1px;
-    border-width: 2px 0 0 0;
-    border-inline-start-width: 2px;
-  }
-  &::after {
-    inset-block-end: -1px;
-    inset-inline-end: -1px;
-    border-width: 0 0 2px 0;
-    border-inline-end-width: 2px;
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 3.375rem;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  @media (max-width: 1023px) {
+    font-size: clamp(2.25rem, 9vw, 3.25rem);
   }
 }
 
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding-inline: 1.5rem;
-  border-radius: 4px;
-  font-weight: 500;
-  font-size: 1rem;
+/* The small words set inside a big statement */
+@utility tiny {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+  display: inline-block;
+  padding-inline: 0.75rem;
+  @media (max-width: 1023px) {
+    font-size: 0.875rem;
+    padding-inline: 0.4rem;
+  }
+}
+
+@utility mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   line-height: 1.2;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
-}
-
-@utility btn-primary {
-  background: var(--color-redline);
-  color: var(--color-on-redline);
-  &:hover {
-    background: var(--color-redline-deep);
-  }
-  &:disabled {
-    opacity: 0.6;
-    cursor: progress;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  @media (max-width: 1023px) {
+    font-size: 0.75rem;
   }
 }
 
-@utility btn-secondary {
-  border: 1px solid var(--color-line-strong);
-  color: var(--color-fg);
-  &:hover {
-    border-color: var(--color-fg-2);
-  }
+@utility small {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.2;
 }
 
-/* Exploded axonometric in the hero: slow turn, tilt from pointer vars, folds on scroll. */
-.explode {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  perspective: 1600px;
+/* ---------- motion primitives */
+
+/* Text rises through its own mask. The box stays put; the text slides up into it. */
+.rise {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.15em;
 }
-/* --rx / --rz are shared with .explode-pin, which applies the inverse so labels face the viewer. */
-.explode-stage {
-  --rx: calc(56deg + var(--tilt-x));
-  --rz: calc(-38deg + var(--tilt-y));
+.rise > .rise-in {
+  display: block;
+  translate: 0 105%;
+  transition: translate 1s var(--ease-out) var(--d, 0ms);
+}
+.rise.is-in > .rise-in {
+  translate: 0 0;
+}
+
+/* Thin rules draw themselves from the start edge */
+.rule-draw {
   position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx)) rotateZ(var(--rz));
-  transition: transform 600ms var(--ease-out-expo);
 }
-[dir="rtl"] .explode-stage {
-  --rz: calc(38deg - var(--tilt-y));
+.rule-draw::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 0.9s var(--ease-out) var(--ld, 0ms);
 }
-@media (max-width: 767px) {
-  .explode-stage {
-    --spread: 0.5;
-  }
+.rule-draw.is-in::after {
+  scale: 1 1;
 }
-.explode-assemble {
-  transform-style: preserve-3d;
+
+/* Fade + lift for small UI pieces */
+.lift {
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition:
+    opacity 0.8s var(--ease-out) var(--d, 0ms),
+    translate 0.8s var(--ease-out) var(--d, 0ms);
 }
-.explode-layer {
+.lift.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Pixel cover drawn over pictures while they arrive */
+.px-cover {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  transform: translateZ(calc(var(--z) * var(--spread, 1)));
-  transition: transform 600ms var(--ease-out-expo);
-}
-/* Zero-size anchor on the layer's outer corner (bottom end), turned back to face the viewer. */
-.explode-pin {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  transform: rotateZ(calc(-1 * var(--rz))) rotateX(calc(-1 * var(--rx)));
-  transition: transform 600ms var(--ease-out-expo);
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 2;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-  /* Layers spread apart once on load. */
-  .explode-assemble {
-    animation: explode-assemble 1400ms var(--ease-out-expo) 150ms both;
-  }
-  @keyframes explode-assemble {
-    from {
-      --spread: 0.1;
-    }
-    to {
-      --spread: 1;
-    }
-  }
-  @supports (animation-timeline: view()) {
-    .explode-stage {
-      animation: explode-fold linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 80%;
-    }
-    @keyframes explode-fold {
-      to {
-        --spread: 0.15;
-      }
-    }
-  }
-  .draw-in {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw-in 1200ms var(--ease-out-expo) 200ms forwards;
-  }
-  @keyframes draw-in {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
+/* Leaving a page: everything fades out before the next one opens */
+html.is-leaving #main,
+html.is-leaving .site-footer {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-glide);
 }
 
-@property --spread {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
+/* Buttons */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s var(--ease-snap),
+    color 0.3s var(--ease-snap);
+  @media (max-width: 1023px) {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+  }
+}
+.btn-ink:hover {
+  background: color-mix(in srgb, var(--fg) 85%, var(--bg));
+}
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  @media (max-width: 1023px) {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .rise > .rise-in,
+  .lift {
+    translate: none !important;
+    opacity: 1 !important;
+    transition: none !important;
   }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .rule-draw::after {
+    scale: 1 1;
+    transition: none;
+  }
+  body {
+    transition: none;
   }
 }
+

@@ -23,7 +23,7 @@ Design, build, hosting and launch are handled in one place, with one point of co
 - Name: "Vidakai Studio".
 - Voice: neutral studio voice. No "I", "we" or "our team". Don't mention or stress that one person runs the studio, and don't name the owner on the site. Never claim a team, offices, an agency of many, or a client count.
 - Direct and plain: say what is built, for whom, and how long it takes. No hype.
-- Dark only, no light theme (owner decision, 2026-11-22).
+- One look, no theme switch: warm grey ground with rust ink, the page turning ink and petrol as you scroll (owner decision, 2026-11-30: replaces the dark-only "Drawing Set" design). See `DESIGN.md`.
 - English only for now; layout stays RTL-safe so Arabic can be added later (owner decision, 2026-11-22).
 - No invented results, testimonials, metrics or prices. Case study copy comes from the owner.
 

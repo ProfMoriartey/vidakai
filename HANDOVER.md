@@ -1,87 +1,74 @@
-# Handover: Vidakai Studio redesign
+# Handover: Vidakai Studio redesign (editorial motion)
 
-Last updated: 2026-11-23. Nothing is committed; the owner reviews and commits. Work is on `main` (no branches).
+Last updated: 2026-11-30. Work is on the `redesign` branch, which also holds the spec (`docs/redesign-spec.md`). `main` still has the previous "Drawing Set" design, which is saved as the `template-08` repository.
 
 ## Status
 
-The redesign is built and passes `pnpm check`, `pnpm test` and `pnpm build`. Every route is static. The copy is final (2026-11-23): every TODO is replaced, and no TODO markers remain in `src/`.
+The new design is built and passes `pnpm check`, `pnpm test` (4 of 4) and `pnpm build`. Every route is static. The home page ships 124 kB of first-load JavaScript.
 
-Direction: **The Drawing Set** (see `DESIGN.md`). The site is presented as a builder's set of drawings: sheets on one continuous line, a dimension line from brief to launch, near-black ink, off-white hairlines, one vermilion "redline" accent. The hero has a CSS 3D exploded view of a website being made, one labelled layer per process step: Brief, Design, Build, Launch (no WebGL). Product facts and brand rules are in `PRODUCT.md`.
+Direction: warm grey and rust, huge serif capitals next to tiny mono labels, the page changing colour as you scroll, and every picture and line of text arriving through motion. The full effect list with timings is in `docs/redesign-spec.md`; how to use the tokens is in `DESIGN.md`.
 
-Decisions so far: dark only; English only, RTL-safe layout; Work before Templates; CSS 3D, not three.js.
+## Home page, top to bottom
 
-## Lighthouse (mobile, home page, local production build, 3 runs)
+1. **Intro** (first visit of a session only): ink screen, four dots arrive, the name types itself, then the ink dissolves in pixel grain.
+2. **Hero:** project screenshots under a dark wash, changing every 6.5s in a diagonal pixel wave (phone screenshots on phones). The four process steps sit around the title as labels; hovering one opens a plate with its duration and description. A "Now showing" card counts down to the next slide and links to that project; hovering it pauses the countdown.
+3. **Projects list:** the intro line and every project (name, highlight, sector). The row under the pointer lights up and the others step back.
+4. **About:** a statement and three short paragraphs.
+5. **Process:** `studio.yml` types itself out; a 3D sphere of four rings (one per step) that leans towards the cursor and can be dragged; the steps in words.
+6. **Selected work** (the page turns ink): five projects, pictures in grain, a phone preview of each site following the cursor.
+7. **Templates and what's included:** a statement, four phone screens with parallax, the ten template types and the included list, the two timelines.
+8. **Footer** (petrol): curtain reveal, four circles, contact button, links.
 
-| | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS | First-load JS |
-|---|---|---|---|---|---|---|---|---|
-| Before | 81 / 83 / 83 | 90 | 96 | 100 | 3.2–3.5 s | 340–490 ms | 0.024 | 409 kB |
-| After | 97 / 96 / 96 | 100 | 96 | 100 | 2.4–2.6 s | 20–40 ms | 0 | 112 kB |
+The contact form now opens as a side card from the header's Contact button, the footer button, or any link to `#contact`.
 
-Both runs share one condition: UploadThing (`*.ufs.sh`) does not respond from the dev machine's network, so remote screenshots failed to load in both measurements. Best practices stays at 96 only because of those failed image requests in the console.
+## What changed in code
 
-## What changed
+- **Removed:** the Drawing Set components (Hero with 3D exploded view, Sheet, Tilt, Navbar, Footer, Process, Templates, WorkCard, WorkGrid, About, Contact).
+- **Added:**
+  - `src/components/site/`: Header, Logo, Intro, ContactPanel, SiteFooter
+  - `src/components/home/`: Hero, Clients, About, Statement, Process, Manifest, Sphere, Work, Phones, Offer
+  - `src/components/work/CaseGrid.tsx`, shared by the home page and `/work`
+  - `src/components/motion/`: SiteEffects, Rise, PixelImage, useInView
+  - `src/lib/motion.ts`
+- **Restyled:** `/work`, `/work/[id]` (now with a "Next project" link), the 404 page, ContactForm and ProjectGallery. Their logic is unchanged.
+- **Fonts:** Instrument Serif, Geist and Geist Mono (next/font), replacing Archivo and Readex Pro.
+- **Package added:** `lenis` (smooth scroll). The previous redesign removed it for speed; it's back because the motion depends on it.
+- **Data:** each project has a new `highlight` field (a few words for the home page list).
+- **Brand rule:** in `PRODUCT.md`, the "dark only" rule is replaced by the new look.
 
-**Removed:** Preloader, global WebGL particle background, wireframe icosahedron, ParticleField, Lenis smooth scroll, tech marquee, mouse parallax, rotating text, the EN/AR/RU switcher, the shadcn UI components, the unused `src/server/db` (drizzle and postgres), `drizzle.config.ts`, `start-database.sh`, `components.json`, the `db:*` scripts and `DATABASE_URL`.
+## Check before merging
 
-**Removed packages:** three, @react-three/fiber, @react-three/drei, @types/three, @studio-freight/react-lenis, framer-motion, drizzle-orm, postgres, drizzle-kit, eslint-plugin-drizzle, @phosphor-icons/react, radix-ui, shadcn, tw-animate-css, class-variance-authority, clsx, tailwind-merge.
+1. **Highlights** in `src/data/projects.ts`. Each was taken from that project's own text, but check the wording:
+   - Winbrella "Buyers in 53+ countries"
+   - Menupedia "Menus in 5 languages"
+   - Hangflow "Maintained since 2024"
+   - Tüzemen "English and Turkish"
+   - Hayat Goz "Booking in 3 languages"
+   - Hastory "Consultation to patient history"
+   - QR "Editable after printing"
+2. **Hastory screenshot:** its first desktop screenshot shows the owner's name, and it is now the card picture on `/work`. It's kept out of the hero on purpose. Replace or blur it, or reorder that project's images.
+3. **Footer facts:** "Bursa, Turkey" and "English, Arabic, Turkish" come from the About text. Change them in `src/components/site/SiteFooter.tsx` if they move.
+4. **Colours:** ground, ink and petrol were chosen for Vidakai (not taken from the reference site). They're the first four tokens in `src/styles/globals.css`; changing them recolours the whole site.
+5. **Screenshots in the hero:** the reference uses video. If short screen recordings of the projects become available, they can replace the hero screenshots (the pixel transition works with video too).
 
-**Design system:** tokens in `src/styles/globals.css` (`@theme`). Fonts are Archivo (wide display) and Readex Pro (body, covers Arabic), loaded with next/font. The old `font-mono` and every `bg-white`, `text-black`, `gray-*` utility are gone. Browser surfaces are themed: selection, caret, focus ring and scrollbar.
+## Before launch (unchanged)
 
-**Structure:** Hero, Selected work, Process (From brief to launch: the four steps, then Templates: 10 cards with placeholder drawings), What's included, About the studio, Contact. The navbar links Work to the `/work` page (all projects as cards), Process to `/#process`, and About to `/#about`. Section title blocks were removed (2026-11-23). Content and copy live in `src/data/site.ts` and `src/data/projects.ts`. Everything is a server component except `Navbar` (mobile menu), `Tilt` (pointer tilt), `ProjectGallery` and `ContactForm`.
+1. **Vercel:** set `EMAIL_USER` and `EMAIL_PASS` (Gmail app password). Without them the form says it isn't working and points to email.
+2. **Vercel:** connect the vidakai.com domain.
+3. Run Lighthouse on the deployed site (mobile). The intro, the slideshow and smooth scroll add work the old design didn't have. The intro only plays once per session, and only the visible slides decode.
 
-**Contact form:** zod validation of name, email and message (`src/lib/contact.ts`). All fields are HTML-escaped in the email, which fixes the injection. There is a hidden honeypot field (a filled honeypot gets a fake success). Rate limit: 5 per IP per 10 minutes, in memory. The header-injection risk in the subject is removed. Field errors show inline with `aria-invalid`. Tests are in `src/lib/contact.test.ts` (`pnpm test`).
+## Testing done
 
-**SEO and metadata:** `metadataBase`, generated `opengraph-image` and `twitter-image`, `robots.ts`, `sitemap.ts`, per-project metadata, `lang`/`dir` on `<html>`, a 404 page and a skip link.
+- Desktop at 1440×900:
+  - every section while scrolling, plus the intro mid-play
+  - hovers on the hero labels, project rows, case grid (preview over a card border) and phones
+  - the contact card, `/work` and a case page
+- Phone at 390×844: every section, the hero slideshow and the menu. There's no sideways scrolling.
+- Reduced motion: no intro, all 96 text reveals visible straight away, and the header doesn't animate.
+- No console errors.
 
-**Accessibility:** labelled mobile menu button (`aria-expanded`/`aria-controls`, Escape closes it), labelled gallery controls, visible form labels, contrast fixed.
+## Known limits
 
-**Data:** tags trimmed and in a fixed order (cards show the first three, no shuffling). The invalid `bg-brown-600`/`bg-grey-600` classes are removed along with the per-project colour field. `/work/[id]` is statically generated with `dynamicParams = false`.
-
-**Testing done:** Playwright screenshots at 375, 768 and 1280 px for home, `/work` and a case study, plus an RTL/Arabic pass at 375 and 1280. No horizontal overflow at any width. The mobile menu and form errors were checked.
-
-## Voice
-
-The voice changed from first person to a **neutral studio voice** (see `PRODUCT.md`). No "I", "me", "we" or "our team" anywhere on the site, no mention that one person runs the studio, and the owner is not named. Never claim a team, offices or a client count. Keep this rule for every future edit, including form messages and metadata.
-
-## Before launch
-
-1. **Vercel:** set `EMAIL_USER` and `EMAIL_PASS` (a Gmail app password) in Vercel's environment variables, so form messages reach ahmed.a.alhusaini@gmail.com. Without them the form shows "The form isn't working right now".
-2. **Vercel:** connect the vidakai.com domain to the Vercel project.
-3. **Hastory screenshot:** the first Hastory screenshot shows the owner's name ("Ahmed Alhusaini") inside the app, which breaks the rule of not naming the owner. Replace or blur it (`src/data/projects.ts`, `hastory`).
-4. **Screenshots on UploadThing:** recommended before launch, see "Decisions and risks" below.
-
-Done (2026-11-23): README rewritten in the studio voice (owner no longer named in the footer). The leftover lists of business types were removed from About, `site.description` and the link-preview image. Copy stays deliberately broad ("a wide range of businesses and organisations"); only the templates are named by business type.
-
-## Next steps (recommended order)
-
-**Biggest improvements**
-
-1. **Real template previews.** All 10 cards say "Preview coming soon". Build 2–3 real ones first (for example restaurant, clinic, company) as live demos; they double as proof. Until then, consider showing fewer cards.
-2. **Turkish and Arabic versions.** Turkish for local clients in Bursa; Arabic is already claimed as a strength. Layout and font are RTL-ready; only translations are missing.
-3. **Make WhatsApp easier to reach.** A WhatsApp button in the hero or a small fixed button on mobile; small business owners on phones usually prefer it to a form.
-4. **Better enquiries.** Add two quick choices to the contact form: type of business, and template or custom build.
-5. **Testimonials.** One real line each from Winbrella and Hangflow. Real quotes only.
-
-**Smaller improvements**
-
-6. **Project pages:** a "Next project" link at the bottom and a short "What was built" list.
-7. **Search setup:** structured business data (JSON-LD), a link-preview image per project from its screenshot, and a Google Business Profile for Bursa.
-8. **Analytics:** Vercel Analytics or similar, to see which pages lead to enquiries.
-9. **Re-check speed.** Project pages now load all 6 screenshots up front for the smooth gallery switch. Run Lighthouse on a project page to confirm LCP is still good.
-
-## Decisions and risks for the owner
-
-- **Screenshots on UploadThing**: `*.ufs.sh` did not load from this machine's network. Vercel's image optimizer fetches server-side, so visitors should be fine, but copying the 42 screenshots into `public/work/` would remove the dependency and speed up images. Recommended.
-- **Rate limiting is per server instance** (see the `shortcut:` comment in `src/lib/contact.ts`). It's enough to stop casual abuse; use a shared store (e.g. Upstash) if spam gets through.
-- **`sharp` build script is ignored by pnpm** ("Ignored build scripts: esbuild, msw, sharp, unrs-resolver"). This was already the case before. Vercel handles image optimization itself; for self-hosting, run `pnpm approve-builds`.
-- **Scroll-fold animation** of the 3D view uses `animation-timeline: view()`. Browsers without it (Firefox today) show the view without the fold, which is fine.
-- **Impeccable** v4.10.0 is available (installed v4.8.1); update with `npx impeccable update` when convenient.
-
-## Not done yet
-
-- The full impeccable `critique` / `audit` / `polish` / `harden` passes were done in-thread against the craft floor and the unslop checklist, not as separate reports. The finish-reviewer subagent was not run.
-- Template previews and translations: see "Next steps" above.
-
-## Files outside git
-
-`.claude/skills/` (impeccable, unslop) and `.impeccable/` (decision-page sketches, surface brief) are listed in `.git/info/exclude` and never committed.
+- The scroll-driven effects (colour change, parallax, footer curtain) use scroll listeners and IntersectionObserver, so they work in every current browser.
+- Rate limiting on the form is still per server instance (see `src/lib/contact.ts`).
+- In local development inside a restricted network, Next's image optimizer needs `NODE_USE_ENV_PROXY=1` to reach UploadThing. This doesn't affect Vercel.

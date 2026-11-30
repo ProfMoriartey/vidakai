@@ -2,171 +2,100 @@
 name: Vidakai Studio
 description: Websites for your business, designed, built and launched.
 colors:
-  ink: "oklch(0.165 0.010 255)"
-  ink-raised: "oklch(0.205 0.012 255)"
-  ink-sheet: "oklch(0.235 0.012 255)"
-  line: "oklch(0.96 0.005 255 / 0.10)"
-  line-strong: "oklch(0.96 0.005 255 / 0.22)"
-  text: "oklch(0.95 0.005 255)"
-  text-secondary: "oklch(0.80 0.010 255)"
-  text-muted: "oklch(0.68 0.012 255)"
-  redline: "oklch(0.70 0.170 38)"
-  redline-deep: "oklch(0.64 0.170 36)"
-  on-redline: "oklch(0.165 0.010 255)"
-  error: "oklch(0.76 0.140 15)"
-  success: "oklch(0.80 0.120 155)"
+  ground: "#b8b4ae"
+  ground-deep: "#aaa59e"
+  ink: "#6e1f13"
+  light: "#efede9"
+  light-2: "#c9c6c1"
+  accent: "#2d6e7e"
 typography:
   display:
-    fontFamily: "Archivo, Readex Pro, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 5rem)"
-    fontWeight: 600
-    lineHeight: 1.02
+    fontFamily: "Instrument Serif, Times New Roman, serif"
+    fontSize: "3.375rem (54px at 1440)"
+    lineHeight: 0.98
     letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 112"
-  headline:
-    fontFamily: "Archivo, Readex Pro, system-ui, sans-serif"
-    fontSize: "clamp(1.875rem, 3.5vw, 3rem)"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.015em"
-    fontVariation: "'wdth' 112"
-  title:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 500
-    lineHeight: 1.3
-  body:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
+    textTransform: uppercase
+  small-serif:
+    fontFamily: "Instrument Serif"
+    fontSize: "0.75–1.125rem"
+  ui:
+    fontFamily: "Geist, Helvetica Neue, sans-serif"
+    fontSize: "0.75–0.875rem"
   label:
-    fontFamily: "Readex Pro, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    fontFeature: "'tnum'"
-rounded:
-  none: "0px"
-  sm: "4px"
-  md: "8px"
-spacing:
-  "1": "4px"
-  "2": "8px"
-  "3": "12px"
-  "4": "16px"
-  "6": "24px"
-  "8": "32px"
-  "12": "48px"
-  "16": "64px"
-  "24": "96px"
-  "32": "128px"
-components:
-  button-primary:
-    backgroundColor: "{colors.redline}"
-    textColor: "{colors.on-redline}"
-    rounded: "{rounded.sm}"
-    padding: "14px 24px"
-    height: "48px"
-  button-primary-hover:
-    backgroundColor: "{colors.redline-deep}"
-  button-secondary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.sm}"
-    padding: "14px 24px"
-    height: "48px"
-  sheet:
-    backgroundColor: "{colors.ink-raised}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.none}"
-    padding: "24px"
-  input:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.sm}"
-    padding: "12px 16px"
-    height: "48px"
+    fontFamily: "Geist Mono, ui-monospace"
+    fontSize: "0.6875rem"
+    textTransform: uppercase
+motion:
+  ease-out: "cubic-bezier(.2,.75,.15,1)"
+  ease-snap: "cubic-bezier(1,0,0,1)"
+  ease-glide: "cubic-bezier(.6,0,.2,1)"
+  ease-io: "cubic-bezier(.76,0,.24,1)"
 ---
 
 # Design System: Vidakai Studio
 
-> Source of truth for values: `src/styles/globals.css` (`@theme`). This file describes how to use them.
+> Source of truth for values: `src/styles/globals.css` (`@theme`). The full motion spec, with timings for every effect, is `docs/redesign-spec.md`. This file says how to use them.
 
 ## Overview
 
-**Creative North Star: "The Drawing Set"**
+A quiet, editorial page that moves. Warm grey paper, rust ink, huge capitals in a condensed serif next to tiny mono labels, and almost nothing in between. The site changes colour as you scroll (grey, then ink for the work, then grey, then petrol for the footer), and every picture and line of text arrives rather than simply appearing: pictures in 3px grain, text rising through a mask, rules drawing themselves.
 
-A builder hands a client a set of drawings before anything is built: numbered sheets, a title block naming who drew them, dimension lines that say how long and how big, and red marks where the builder made a decision. Vidakai Studio presents itself the same way. The site is a drawing set for a website: each section is a sheet on one continuous line, and the timeline is a dimension line from brief to launch. Per-section title blocks were removed on 2026-11-23: with the owner unnamed they only repeated the heading and the studio name.
-
-It is a blackline print, not a blueprint: near-black drafting film with off-white linework, and one colour, the redline, reserved for the builder's own marks: the primary action, the "you are here" marks, and the one figure that matters on a sheet. The construction is the decoration. There is nothing on the page that is not either content or a line that measures, frames or labels content.
-
-Density is calm. Sheets have wide margins and a lot of empty film, so a business owner on a phone reads one thing at a time.
-
-**Key Characteristics:**
-- Near-black ink ground, off-white hairline linework, one redline accent.
-- Every section is a sheet with its heading first (no eyebrow labels, no per-section title block).
-- One continuous hairline runs down the start side of the page; each sheet starts with a redline dot on it.
-- Dimension lines carry real facts (timelines, steps), never decoration.
-- Real project screenshots are the only rich images; they sit inside sheet frames with callouts.
-- The hero carries one 3D moment: a CSS 3D exploded axonometric of a website being made, one layer per process step (Brief, Design, Build, Launch). No WebGL.
-- Motion: the exploded view spreads apart once on load, tilts with the pointer and folds on scroll; wireframe lines draw in once. No continuous turning. Desktop only; nothing moves under reduced motion.
+The work is the only rich imagery: real screenshots of shipped sites. There are no stock photos and no illustrations.
 
 ## Colors
 
-Restrained strategy: tinted neutrals from one cool ink ramp plus one warm accent.
+| Token | Use |
+|---|---|
+| `ground` | Default page background |
+| `ink` | All text on ground; full background of the Work section and the contact card; the intro screen |
+| `light` | Text on ink, on the hero and on the footer |
+| `accent` (petrol) | Footer background; keys in the `studio.yml` block; the dashed frame round cursor previews |
+| `ground-deep` | Empty picture frames, gallery stage |
 
-- **Ink** (`ink`): page ground. Near-black with a faint blue tint, never pure #000.
-- **Ink raised / sheet** (`ink-raised`, `ink-sheet`): sheet and card surfaces. Depth comes from these steps and hairlines, not shadows.
-- **Line** (`line`, `line-strong`): hairlines, frames, dimension lines, input borders.
-- **Text roles** (`text`, `text-secondary`, `text-muted`): three roles only. Muted still meets 4.5:1 on ink.
-- **Redline** (`redline`): the builder's mark. Primary buttons, active and focus marks, dimension end ticks, the one key figure per sheet. Never used for large surfaces or body text runs, never with a glow.
-- **Error / success**: only for form feedback, always paired with words.
+Rules: text is ink on ground and light on ink or accent, nothing else. No black text, no pure white surfaces. Colour changes happen on whole sections (`data-tone="ink"` on a `<section>`), never on small elements.
 
 ## Typography
 
-**Display Font:** Archivo at 112 width (wide lettering of a drawing's title block), weight 600.
-**Body Font:** Readex Pro, which covers Latin and Arabic in one family, so RTL text keeps the same voice.
-
-- Display and headline: Archivo, tight tracking only at large sizes.
-- Title, body, label: Readex Pro. Labels are sentence case, weight 500, tabular figures for sheet numbers and timelines. No wide-tracked uppercase labels.
-- In Arabic (`:lang(ar)`), display falls back to Readex Pro 600 and letter spacing resets to 0.
-- Two weights in practice: 400 and 500 for text, 600 for display.
+- **Display:** Instrument Serif, uppercase, 54px at 1440. Statements, the hero title, section titles, big numbers.
+- **Small words inside statements** (`.tiny`): the same serif at 12px, sitting in the gaps between the big words ("for", "on", "and"). This contrast is the signature of the page; keep it.
+- **Small serif** (`.small`): lead paragraphs, project names, step descriptions.
+- **UI:** Geist at 12–14px for nav, body copy and tags.
+- **Labels** (`.mono`): Geist Mono, uppercase, 11px. Numbering, section labels, buttons, meta.
 
 ## Layout
 
-- Container max 1200px, side gutter 16px on phones, 24px tablet, 32px desktop.
-- 12-column grid on desktop; sheets stack in reading order on phones.
-- Section rhythm: 96px between sheets on desktop, 64px on phones.
-- Hero: from 1024px, headline (7 of 12 columns) with one primary and one secondary action and the exploded view in the other 5; below 1024px they stack. A dimension line from Brief to Launch sits under both.
-- Logical properties throughout (`ps-`, `pe-`, `start`, `end`) so the layout mirrors in RTL.
+- Desktop is drawn on a 1440px canvas and scales: from 1024px up, `1rem = 100vw / 90` (16px at 1440). Write every desktop size in rem.
+- Outer gutter is 6px on desktop, 16px on phones. Columns are placed freely; the main left column is 36rem wide on the home page.
+- Phones (below 1024px) get their own simpler layout: stacked sections, labels in a grid under the hero title, no cursor effects, no sphere lean.
 
-## Elevation & Depth
+## Motion
 
-Flat. Tonal steps (`ink` → `ink-raised` → `ink-sheet`) and 1px hairlines. No drop shadows on dark surfaces, no glows, no blur backgrounds except a solid-ish navbar.
+All helpers live in `src/lib/motion.ts` and `src/components/motion/`. Every effect checks `prefers-reduced-motion` and shows its end state instead.
 
-## Shapes
+| Effect | Where | Helper |
+|---|---|---|
+| Pixel grain reveal | Every picture (`PixelImage`), hero slide changes (diagonal), intro | `pixelDissolve` |
+| Text rising through a mask | Headings, statements, paragraphs | `Rise`, `RiseLines` |
+| Section colour change at mid-screen | `data-tone` sections | `SiteEffects` |
+| Letter shuffle on hover | Every short text link (opt out with `data-no-scramble`) | `scramble` |
+| Decode / flicker | Hero labels, sphere labels, footer labels | `decode`, `flicker` |
+| Rules drawing in | Any element with `.rule-draw` | `SiteEffects` |
+| Page leave fade (0.4s) | Every internal link | `SiteEffects` |
+| Smooth scroll | Whole site (Lenis, lerp 0.09) | `SiteEffects` |
 
-Square sheets (0 radius) with hairline frames; controls get a small 4px radius so they read as touchable. Corner registration ticks on sheet frames are the only ornament.
+Durations: hover 0.3s, panel 0.6s, text rise 1s, pixel reveal 0.85s (hero 1.1s), colour change 0.9s.
 
 ## Components
 
-- **Sheet** (`src/components/Sheet.tsx`): section wrapper with heading and optional intro, starting with a redline dot on the continuous line.
-- **Exploded view** (`ExplodedView.tsx`, `Tilt.tsx`, `.explode*` in globals.css): four layers at translateZ 0/70/140/210px, one per step in `steps`: Brief (notes, logo, photos, checklist), Design (column grid and outlined wireframe), Build (the same layout part filled, last card still dashed), Launch (browser bar and live screenshot). Each layer carries its label on a zero-size `.explode-pin` at its bottom-end corner; the pin applies the inverse of the stage rotation (`--rx`, `--rz`) so the label faces the viewer and stays attached through tilt and fold. Layers spread from 0.1 to 1 once on load (`.explode-assemble`); `--spread` animates to 0.15 on scroll-out via `animation-timeline: view()`; phones use `--spread: 0.5` and no animation. Pointer tilt on hover devices only.
-- **sheet-frame** utility: hairline frame with two corner registration ticks. Used for cards, the gallery and the form.
-- **Template card**: a sheet-frame with a line drawing from one of four layout families (menu, booking, catalogue, showcase), business type as title, "Preview coming soon" and a T-number anchor link.
-- **Work card**: project screenshot in a sheet frame, project name, one honest line, three fixed tags.
-- **Dimension line**: horizontal rule with end ticks and a label; used for the process timeline.
-- **Buttons** (`btn btn-primary`, `btn btn-secondary` utilities): primary redline fill with ink text; secondary is an outlined hairline button. One primary per viewport, 48px tall.
-- **Inputs**: ink fill, hairline border, redline focus ring 2px, visible labels above fields.
+- **Header:** fixed, transparent; light over the hero, page colour elsewhere. Comes down in cascade on every page. The logo's four dots (one per process step) walk across their grid on hover.
+- **Contact card:** opens from any `data-contact` element or `#contact` link. Page blurs and darkens; card slides in from the right.
+- **Footer:** the page lifts off it like a curtain; four dashed circles (the process steps) grow in.
+- **Buttons:** `.btn-ink` (filled), `.btn-line` (outline), `.btn-light` (on ink/accent). Small, square, mono uppercase.
 
 ## Do's and Don'ts
 
-- Do let real screenshots carry the colour on the page.
-- Do write every label, timeline and claim as a fact the owner confirmed.
-- Don't add glows, gradients, particles, WebGL, preloaders, marquees or count-ups. The exploded view is the only 3D.
-- Don't put eyebrow labels above headings.
-- Don't end headlines, labels or buttons with a period.
-- Don't use the redline for more than one or two marks per screen.
-- Don't use monospace for body or labels.
-- Don't claim a team, offices, or any number that hasn't been confirmed.
+- Do keep statements in capitals with small linking words between them.
+- Do let every new picture arrive through `PixelImage`.
+- Don't add rounded corners, shadows or gradients.
+- Don't add a third typeface or a new colour; change the tokens instead.
+- Don't animate anything without a reduced-motion path.
