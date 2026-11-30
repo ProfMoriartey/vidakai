@@ -5,6 +5,8 @@ export interface Project {
   sector: string;
   /** One line for cards */
   summary: string;
+  /** A few words for the home page project list */
+  highlight: string;
   /** Case study paragraphs */
   content: string[];
   /** In display order; cards show the first three */
@@ -22,6 +24,7 @@ export const projects: Project[] = [
     title: "Winbrella Fabrics",
     sector: "Fabrics · B2B",
     summary: "A B2B fabric catalogue used by buyers in 53+ countries",
+    highlight: "Buyers in 53+ countries",
     content: [
       "Winbrella is the fabric brand of Tüzemen Textile in Bursa. Its buyers are spread across the world and needed a way to browse a large collection and request samples without waiting for a sales call.",
       "The result is a multilingual catalogue of 160+ designs and 800+ variants that buyers can filter, sort and browse. Fabrics go into a sample cart, and a single request reaches the sales team directly. An admin dashboard keeps stock and sample orders up to date. Buyers in 53+ countries use it today.",
@@ -45,6 +48,7 @@ export const projects: Project[] = [
     title: "Menupedia",
     sector: "Restaurants",
     summary: "QR-code menus that restaurants update themselves, in the guest’s language",
+    highlight: "Menus in 5 languages",
     content: [
       "Printed menus are slow and costly to change. With Menupedia, restaurant managers update prices and availability from a dashboard, and guests who scan the QR code at the table see the current menu straight away.",
       "Guests read the menu in their own language: English, Arabic, Turkish, Spanish or Russian, with a full right-to-left layout for Arabic. Owners can run several branches, invite staff, set their brand colours, print QR codes and see how often the menu is scanned.",
@@ -68,6 +72,7 @@ export const projects: Project[] = [
     title: "Hangflow",
     sector: "Organisations",
     summary: "The official website of a youth organisation in Finland, maintained since 2024",
+    highlight: "Maintained since 2024",
     content: [
       "Hangflow is a youth organisation in Finland. It needed one place where young people and partners can see what it does, find upcoming events, meet the board and get in touch, in Finnish and English.",
       "The site has been maintained and updated since 2024, alongside the organisation’s designers, as its needs change. It is their main website today.",
@@ -91,6 +96,7 @@ export const projects: Project[] = [
     title: "Tüzemen Group",
     sector: "Companies",
     summary: "A bilingual corporate website for a textile manufacturer and exporter",
+    highlight: "English and Turkish",
     content: [
       "Tüzemen Group makes and exports fabrics from Bursa. It needed a corporate website that presents the group and its brands to international buyers, in English and Turkish.",
       "The result is a fast, bilingual site with the group’s story, brands and contact details, alongside the Winbrella catalogue built for the same group.",
@@ -114,6 +120,7 @@ export const projects: Project[] = [
     title: "Hayat Goz Clinic (demo)",
     sector: "Clinics · Demo",
     summary: "Demo: online appointment booking for an eye clinic, in three languages",
+    highlight: "Booking in 3 languages",
     content: [
       "A demo of how a clinic can take bookings online. Patients choose a doctor, service, date and time in six short steps, in English, Arabic or Turkish, with a full right-to-left layout for Arabic.",
       "Only free slots are shown, and the server checks again before saving, so two patients can’t book the same time. Staff manage doctors, services, working hours and days off from an admin panel.",
@@ -137,6 +144,7 @@ export const projects: Project[] = [
     title: "Hastory (demo)",
     sector: "Healthcare · AI demo",
     summary: "Demo: record a consultation and get a structured patient history",
+    highlight: "Consultation to patient history",
     content: [
       "A demo of AI in a clinic’s daily work. The doctor records the consultation in the browser, and Hastory transcribes it and turns it into a structured patient history.",
       "Every AI answer is checked against a strict format before it is saved, so incomplete or malformed output never reaches a patient’s record. Each session can be reviewed and downloaded as a PDF, and the app can be installed on a phone or computer.",
@@ -160,6 +168,7 @@ export const projects: Project[] = [
     title: "QR Code Generator",
     sector: "Tool",
     summary: "QR codes you can edit after printing, with scan counts and link-in-bio pages",
+    highlight: "Editable after printing",
     content: [
       "A printed QR code usually can’t be changed. This tool creates dynamic QR codes that point to a short link, so the destination can be edited after printing, and every scan is counted.",
       "It also builds link-in-bio pages with custom colours and icons, and makes plain QR codes for text, links, email, phone, SMS and Wi-Fi. Users sign in with Google or GitHub to save and manage their codes.",

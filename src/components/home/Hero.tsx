@@ -1,0 +1,215 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { projects } from "~/data/projects";
+import { steps } from "~/data/site";
+import { decode, flicker, isDesktop, pixelDissolve, reducedMotion } from "~/lib/motion";
+
+const INTERVAL = 6500;
+// The first Hastory screenshot shows a person's name, so it never leads a slide.
+const slides = projects.filter((p) => p.id !== "hastory" && p.desktopImages[0]);
+
+// Where the labels sit on the 1440×800 composition (percent of the hero box),
+// and which side their description plate opens to.
+const LABELS = [
+  { x: 7, y: 22, side: "right" },
+  { x: 24, y: 63, side: "right" },
+  { x: 63, y: 21, side: "right" },
+  { x: 80, y: 58, side: "left" },
+] as const;
+
+function whenIntroReveals(fn: () => void) {
+  if (document.documentElement.classList.contains("intro-running")) {
+    window.addEventListener("vk:intro-reveal", fn, { once: true });
+    return () => window.removeEventListener("vk:intro-reveal", fn);
+  }
+  fn();
+  return () => undefined;
+}
+
+export default function Hero() {
+  const [current, setCurrent] = useState(0);
+  const [entered, setEntered] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const imgs = useRef<(HTMLImageElement | null)[]>([]);
+  const phoneImgs = useRef<(HTMLImageElement | null)[]>([]);
+  const labelEls = useRef<(HTMLSpanElement | null)[]>([]);
+  const bar = useRef<HTMLSpanElement>(null);
+  const held = useRef(false);
+  const elapsed = useRef(0);
+  const busy = useRef(false);
+
+  // entrance: after the intro has started to dissolve (or at once)
+  useEffect(
+    () =>
+      whenIntroReveals(() => {
+        setEntered(true);
+        labelEls.current.forEach((l, i) => l && void decode(l, steps[i]!.title.toUpperCase(), 650, 250 + i * 140));
+      }),
+    [],
+  );
+
+  const next = useCallback(() => {
+    const host = stage.current;
+    const from = (isDesktop() ? imgs : phoneImgs).current[current];
+    if (busy.current || !host) return;
+    const to = (current + 1) % slides.length;
+    if (from?.complete && from.naturalWidth > 0 && !reducedMotion()) {
+      busy.current = true;
+      // The leaving slide is copied onto a canvas over the stage, then taken away in a
+      // diagonal front of 3px cells while the next slide is already underneath.
+      void pixelDissolve(host, { source: from, mode: "diagonal", duration: 1100, wash: 0.55 }).then(() => (busy.current = false));
+    }
+    setCurrent(to);
+  }, [current]);
+
+  // the countdown: the card's bar fills over the interval; hovering the card holds it
+  useEffect(() => {
+    if (reducedMotion()) return;
+    let last = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      if (!held.current && !document.hidden) elapsed.current += dt;
+      const k = Math.min(1, elapsed.current / INTERVAL);
+      if (bar.current) bar.current.style.transform = `scaleX(${k})`;
+      if (k >= 1) {
+        elapsed.current = 0;
+        next();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [next]);
+
+  // idle: now and then one label flickers through random glyphs and settles back
+  useEffect(() => {
+    if (reducedMotion()) return;
+    let still = 0;
+    const move = () => (still = performance.now());
+    window.addEventListener("pointermove", move, { passive: true });
+    const t = window.setInterval(() => {
+      if (performance.now() - still < 2500 || window.scrollY > 200) return;
+      const l = labelEls.current[Math.floor(Math.random() * labelEls.current.length)];
+      if (l) flicker(l);
+    }, 3200);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.clearInterval(t);
+    };
+  }, []);
+
+  const p = slides[current]!;
+  return (
+    <section id="hero" className={`hero ${entered ? "is-in" : ""}`} aria-labelledby="hero-title">
+      <div ref={stage} className="hero-stage" aria-hidden="true">
+        {slides.map((s, i) => (
+          <Image
+            key={s.id}
+            ref={(n) => void (imgs.current[i] = n)}
+            src={s.desktopImages[0]!}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 100vw, 1px"
+            priority={i === 0}
+            className={`hero-slide hero-slide-d ${i === current ? "is-on" : ""}`}
+          />
+        ))}
+        {slides.map((s, i) => (
+          <Image
+            key={`${s.id}-m`}
+            ref={(n) => void (phoneImgs.current[i] = n)}
+            src={s.mobileImages[0] ?? s.desktopImages[0]!}
+            alt=""
+            fill
+            sizes="(max-width: 1023px) 100vw, 1px"
+            className={`hero-slide hero-slide-m ${i === current ? "is-on" : ""}`}
+          />
+        ))}
+        <span className="hero-wash" />
+      </div>
+
+      <h1 id="hero-title" className="display hero-title">
+        <span className="rise">
+          <span className="rise-in" style={{ "--d": "120ms" } as React.CSSProperties}>
+            Websites for your business,
+          </span>
+        </span>
+        <span className="rise">
+          <span className="rise-in" style={{ "--d": "220ms" } as React.CSSProperties}>
+            designed, built and launched.
+          </span>
+        </span>
+      </h1>
+
+      <ul className="hero-labels" aria-label="How a project runs">
+        {steps.map((s, i) => {
+          const pos = LABELS[i]!;
+          return (
+            <li
+              key={s.title}
+              className={`hl ${open === i ? "is-open" : ""} hl-${pos.side}`}
+              style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+              onMouseEnter={() => {
+                setOpen(i);
+                const l = labelEls.current[i];
+                if (l) flicker(l);
+              }}
+              onMouseLeave={() => setOpen(null)}
+            >
+              <a href="#process" className="hl-link" onFocus={() => setOpen(i)} onBlur={() => setOpen(null)} data-no-scramble>
+                <span className="hl-dot" />
+                <span className="mono hl-num">0{i + 1}</span>
+                <span ref={(n) => void (labelEls.current[i] = n)} className="mono hl-text">
+                  {s.title.toUpperCase()}
+                </span>
+              </a>
+              <span className="hl-plate">
+                <span className="mono">{s.duration}</span>
+                <span className="hl-body">{s.body}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="hero-foot">
+        <a href="#work" className="mono hero-scroll">
+          Selected work ↓
+        </a>
+      </div>
+
+      <aside
+        className="hero-card"
+        aria-label="Now showing"
+        onMouseEnter={() => (held.current = true)}
+        onMouseLeave={() => (held.current = false)}
+      >
+        <div className="hc-top mono">
+          <span>Now showing</span>
+          <span>
+            {String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+          </span>
+        </div>
+        <Link href={`/work/${p.id}`} className="hc-body" data-no-scramble>
+          <span className="hc-thumb">
+            {p.mobileImages[0] && <Image key={p.id} src={p.mobileImages[0]} alt="" width={160} height={340} className="hc-img" />}
+          </span>
+          <span className="hc-text">
+            <span className="hc-title">{p.title}</span>
+            <span className="hc-sector">{p.sector}</span>
+            <span className="mono hc-cta">View project</span>
+          </span>
+        </Link>
+        <span className="hc-bar" aria-hidden="true">
+          <span ref={bar} />
+        </span>
+      </aside>
+    </section>
+  );
+}

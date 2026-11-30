@@ -15,20 +15,20 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#121418",
-          color: "#eef0f3",
+          background: "#b8b4ae",
+          color: "#6e1f13",
           padding: 72,
-          border: "24px solid #121418",
-          outline: "1px solid rgba(240,243,247,0.22)",
+          border: "24px solid #b8b4ae",
+          outline: "1px solid rgba(110,31,19,0.35)",
         }}
       >
-        <div style={{ display: "flex", fontSize: 32, color: "#9499a2" }}>{site.name}</div>
-        <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.05, maxWidth: 950 }}>
+        <div style={{ display: "flex", fontSize: 32, color: "#6e1f13" }}>{site.name}</div>
+        <div style={{ display: "flex", fontSize: 76, fontWeight: 400, lineHeight: 1, maxWidth: 1000, textTransform: "uppercase", fontFamily: "serif" }}>
           Websites for your business, designed, built and launched
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 120, height: 4, background: "#ef6a3d" }} />
-          <div style={{ fontSize: 28, color: "#c1c5cc" }}>Design · Build · Hosting · Launch</div>
+          <div style={{ width: 120, height: 4, background: "#2d6e7e" }} />
+          <div style={{ fontSize: 28, color: "#6e1f13" }}>Design · Build · Hosting · Launch</div>
         </div>
       </div>
     ),

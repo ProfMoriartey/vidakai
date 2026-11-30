@@ -1,29 +1,22 @@
 import "~/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Archivo, Readex_Pro } from "next/font/google";
-import Navbar from "~/components/Navbar";
-import Footer from "~/components/Footer";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import Header from "~/components/site/Header";
+import SiteFooter from "~/components/site/SiteFooter";
+import ContactPanel from "~/components/site/ContactPanel";
+import SiteEffects from "~/components/motion/SiteEffects";
 import { site } from "~/data/site";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument", display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-const readex = Readex_Pro({
-  subsets: ["latin", "arabic"],
-  variable: "--font-readex",
-  display: "swap",
-});
-
-const title = "Vidakai Studio · Websites for your business";
+const title = `${site.name} · Websites for your business`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s · Vidakai Studio" },
+  title: { default: title, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -40,23 +33,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121418",
-  colorScheme: "dark",
+  themeColor: "#b8b4ae",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className={`${archivo.variable} ${readex.variable}`}>
+    <html lang="en" dir="ltr" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body>
-        <a
-          href="#main"
-          className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-[60]"
-        >
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Navbar />
+        <Header />
         <main id="main">{children}</main>
-        <Footer />
+        <SiteFooter />
+        <ContactPanel />
+        <SiteEffects />
       </body>
     </html>
   );
