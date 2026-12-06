@@ -42,7 +42,7 @@ export const templates: {
   { id: "template-03", title: "Florist", summary: "A board of cards visitors can rearrange", url: "https://vidakai-template-03.vercel.app", video: true },
   { id: "template-04", title: "Architecture", summary: "A studio site that builds itself as you watch", url: "https://vidakai-template-04.vercel.app", video: true },
   { id: "template-05", title: "Logistics", summary: "A container’s journey told by scrolling", url: "https://vidakai-template-05.vercel.app", video: true },
-  { id: "template-06", title: "Clinic", summary: "Services, doctors and appointment requests", url: "https://vidakai-template-06.vercel.app" },
+  { id: "template-06", title: "Clinic", summary: "Services, doctors and appointment requests", url: "https://vidakai-template-06.vercel.app", video: true },
   { id: "template-07", title: "Software studio", summary: "Services, projects and a clickable diagram", url: "https://vidakai-template-07.vercel.app" },
   { id: "template-08", title: "Web studio", summary: "Work, process and contact as a drawing set", url: "https://vidakai-template-08.vercel.app" },
   { id: "template-09", title: "Bakery", summary: "Today’s bakes, a page for each and ordering", url: "https://vidakai-template-09.vercel.app" },
