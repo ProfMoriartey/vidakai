@@ -38,7 +38,7 @@ export const templates: {
   video?: boolean;
 }[] = [
   { id: "template-01", title: "Optician", summary: "Eye exams, frame collections and a lens workshop", url: "https://vidakai-template-01.vercel.app", video: true },
-  { id: "template-02", title: "Skincare", summary: "A product range with a page for every formula", url: "https://vidakai-template-02.vercel.app" },
+  { id: "template-02", title: "Skincare", summary: "A product range with a page for every formula", url: "https://vidakai-template-02.vercel.app", video: true },
   { id: "template-03", title: "Florist", summary: "A board of cards visitors can rearrange", url: "https://vidakai-template-03.vercel.app" },
   { id: "template-04", title: "Architecture", summary: "A studio site that builds itself as you watch", url: "https://vidakai-template-04.vercel.app" },
   { id: "template-05", title: "Logistics", summary: "A container’s journey told by scrolling", url: "https://vidakai-template-05.vercel.app" },
