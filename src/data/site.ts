@@ -27,24 +27,23 @@ export const navLinks = [
   { label: "About", href: "/#about" },
 ] as const;
 
-export type TemplateLayout = "menu" | "booking" | "catalogue" | "showcase";
-
+// The live demos. Each one is a separate repository (template-01 … template-10) deployed on Vercel.
 export const templates: {
   id: string;
   title: string;
   summary: string;
-  layout: TemplateLayout;
+  url: string;
 }[] = [
-  { id: "fine-dining", title: "Fine dining", summary: "Menu, reservations and the room", layout: "menu" },
-  { id: "cafe", title: "Cafe", summary: "Today’s menu, opening hours and directions", layout: "menu" },
-  { id: "coffee-shop", title: "Coffee shop", summary: "Drinks, beans and a map to the counter", layout: "showcase" },
-  { id: "local-restaurant", title: "Local restaurant", summary: "Full menu with prices and a call button", layout: "menu" },
-  { id: "clinic", title: "Clinic", summary: "Services, doctors and appointment requests", layout: "booking" },
-  { id: "fabrics", title: "Fabrics company", summary: "Collections, swatches and trade enquiries", layout: "catalogue" },
-  { id: "automotive", title: "Automotive", summary: "Stock, services and a booking form", layout: "catalogue" },
-  { id: "digital-company", title: "Digital company", summary: "Services, case studies and contact", layout: "showcase" },
-  { id: "school", title: "School", summary: "Programmes, admissions and news", layout: "booking" },
-  { id: "organisation", title: "Organisation", summary: "Events, team and a way to join", layout: "showcase" },
+  { id: "template-01", title: "Optician", summary: "Eye exams, frame collections and a lens workshop", url: "https://template-01-one.vercel.app" },
+  { id: "template-02", title: "Skincare", summary: "A product range with a page for every formula", url: "https://template-02-tau.vercel.app" },
+  { id: "template-03", title: "Florist", summary: "A board of cards visitors can rearrange", url: "https://template-03-kappa.vercel.app" },
+  { id: "template-04", title: "Architecture", summary: "A studio site that builds itself as you watch", url: "https://template-04-mocha.vercel.app" },
+  { id: "template-05", title: "Logistics", summary: "A container’s journey told by scrolling", url: "https://template-05-plum.vercel.app" },
+  { id: "template-06", title: "Clinic", summary: "Services, doctors and appointment requests", url: "https://template-06-delta.vercel.app" },
+  { id: "template-07", title: "Software studio", summary: "Services, projects and a clickable diagram", url: "https://template-07-pi.vercel.app" },
+  { id: "template-08", title: "Web studio", summary: "Work, process and contact as a drawing set", url: "https://template-08-theta.vercel.app" },
+  { id: "template-09", title: "Bakery", summary: "Today’s bakes, a page for each and ordering", url: "https://template-09-zeta.vercel.app" },
+  { id: "template-10", title: "Curtains", summary: "Fabrics you can hang and draw at a window", url: "https://template-10-theta.vercel.app" },
 ];
 
 export const steps = [

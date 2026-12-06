@@ -28,11 +28,16 @@ export default function Offer() {
           </Rise>
           <ul className="offer-list">
             {templates.map((t, i) => (
-              <li key={t.id} className="rule-draw offer-row">
-                <span className="mono offer-num">T-{String(i + 1).padStart(2, "0")}</span>
-                <span className="offer-name">{t.title}</span>
-                <span className="offer-desc">{t.summary}</span>
-                <span className="mono offer-soon">Preview soon</span>
+              <li key={t.id} className="rule-draw">
+                <a className="offer-row offer-link" href={t.url} target="_blank" rel="noopener noreferrer">
+                  <span className="mono offer-num">T-{String(i + 1).padStart(2, "0")}</span>
+                  <span className="offer-name">{t.title}</span>
+                  <span className="offer-desc">{t.summary}</span>
+                  <span className="mono offer-go">
+                    Live demo <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

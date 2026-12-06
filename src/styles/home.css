@@ -678,8 +678,22 @@ body[data-tone="ink"] .yml-key {
   font-size: 0.8125rem;
   opacity: 0.85;
 }
-.offer-soon {
+.offer-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s var(--ease-snap);
+}
+.offer-go {
   opacity: 0.55;
+  white-space: nowrap;
+  transition: opacity 0.2s var(--ease-snap);
+}
+.offer-list:has(.offer-link:hover) .offer-link:not(:hover) {
+  opacity: 0.45;
+}
+.offer-link:hover .offer-go,
+.offer-link:focus-visible .offer-go {
+  opacity: 1;
 }
 .offer-times {
   display: grid;
@@ -716,7 +730,7 @@ body[data-tone="ink"] .yml-key {
     gap: 0.2rem 0.75rem;
   }
   .offer-desc,
-  .offer-soon {
+  .offer-go {
     grid-column: 2;
   }
   .offer-row-inc {

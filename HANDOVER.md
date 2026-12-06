@@ -16,7 +16,7 @@ Direction: warm grey and rust, huge serif capitals next to tiny mono labels, the
 4. **About:** a statement and three short paragraphs.
 5. **Process:** `studio.yml` types itself out; a 3D sphere of four rings (one per step) that leans towards the cursor and can be dragged; the steps in words.
 6. **Selected work** (the page turns ink): five projects, pictures in grain, a phone preview of each site following the cursor.
-7. **Templates and what's included:** a statement, four phone screens with parallax, the ten template types and the included list, the two timelines.
+7. **Templates and what's included:** a statement, four phone screens with parallax, the ten templates (each row opens its live demo) and the included list, the two timelines.
 8. **Footer** (petrol): curtain reveal, four circles, contact button, links.
 
 The contact form now opens as a side card from the header's Contact button, the footer button, or any link to `#contact`.
