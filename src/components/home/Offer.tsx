@@ -2,6 +2,7 @@ import { included, templates, timelines } from "~/data/site";
 import { Rise } from "~/components/motion/Rise";
 import Statement from "./Statement";
 import Phones from "./Phones";
+import TemplateReel from "./TemplateReel";
 
 /** Templates per kind of business, what every site includes, and how long it takes. */
 export default function Offer() {
@@ -20,6 +21,8 @@ export default function Offer() {
       />
 
       <Phones />
+
+      <TemplateReel />
 
       <div className="offer-lists">
         <div>
