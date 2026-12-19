@@ -14,7 +14,7 @@ studio:
   languages: [en, ar, tr]
 
 offer:
-  template_site: from 1 week
+  studio_design: from 1 week
   custom_build: from 3 weeks
 
 steps:
@@ -107,7 +107,7 @@ export default function Manifest() {
         {!done && <span className="yml-cursor" />}
       </pre>
       <p className="sr-only">
-        Vidakai Studio, Bursa, Turkey. Languages: English, Arabic, Turkish. Template site from 1 week, custom build from 3
+        Vidakai Studio, Bursa, Turkey. Languages: English, Arabic, Turkish. Studio design from 1 week, custom build from 3
         weeks. Steps: brief, design, build, launch.
       </p>
     </div>

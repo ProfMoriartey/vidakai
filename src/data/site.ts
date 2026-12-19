@@ -27,7 +27,7 @@ export const navLinks = [
   { label: "About", href: "/#about" },
 ] as const;
 
-// The live demos. Each one is a separate repository (template-01 … template-10) deployed on Vercel.
+// The studio designs, shown as live demos. Each one is a separate repository (template-01 … template-10) deployed on Vercel.
 // `video: true` means its preview clips are in public/templates/<id>/ as
 // <id>-phone and <id>-desktop (.webm, .mp4 and a .jpg poster). See docs/template-video-prompt.md.
 export const templates: {
@@ -58,7 +58,7 @@ export const steps = [
   {
     title: "Design",
     duration: "Days 2–3",
-    body: "The design starts from the template for your kind of business, or from a blank sheet for a custom build. You see the pages before they’re built.",
+    body: "The design starts from one of the studio designs for your kind of business, or from a blank sheet for a custom build. You see the pages before they’re built.",
   },
   {
     title: "Build",
@@ -85,6 +85,6 @@ export const included = [
 
 // No prices are shown anywhere on the site.
 export const timelines = [
-  { label: "Template site", value: "from 1 week" },
+  { label: "Studio design", value: "from 1 week" },
   { label: "Custom build", value: "from 3 weeks" },
 ] as const;

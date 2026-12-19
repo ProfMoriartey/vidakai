@@ -10,9 +10,9 @@ const src = (id: string, size: "phone" | "desktop", ext: string) => `/templates/
 const num = (id: string) => id.replace("template-", "");
 
 /**
- * The templates as playing previews: a desktop recording in a browser frame with the phone
+ * The studio designs as playing previews: a desktop recording in a browser frame with the phone
  * recording standing in front of it. The clips play muted, only while the reel is on screen,
- * and move on to the next template when they end. With reduced motion nothing plays until
+ * and move on to the next design when they end. With reduced motion nothing plays until
  * the visitor presses Play. Only the visible size is ever downloaded (preload="none").
  */
 export default function TemplateReel() {
@@ -59,7 +59,7 @@ export default function TemplateReel() {
     return () => cancelAnimationFrame(raf);
   }, [active, inView, playing, lead]);
 
-  // When the visible clip ends, the next template takes over (a single template just loops).
+  // When the visible clip ends, the next design takes over (a single one just loops).
   const onEnded = () => {
     if (single) return;
     setActive((a) => (a + 1) % withVideo.length);
@@ -72,10 +72,10 @@ export default function TemplateReel() {
     <div ref={root} className={`reel ${inView ? "is-in" : ""}`}>
       <div className="reel-info">
         <Rise as="h3" className="mono offer-h">
-          See the templates move
+          See the designs move
         </Rise>
         <p className="mono reel-num">
-          T-{num(t.id)} <span className="reel-of">/ {String(templates.length).padStart(2, "0")}</span>
+          D-{num(t.id)} <span className="reel-of">/ {String(templates.length).padStart(2, "0")}</span>
         </p>
         <p key={t.id} className="display reel-title">
           {t.title}
@@ -97,7 +97,7 @@ export default function TemplateReel() {
         href={t.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${t.title} template, live demo (opens in a new tab)`}
+        aria-label={`${t.title} studio design, live demo (opens in a new tab)`}
         data-no-scramble
       >
         <span className="reel-desk">
@@ -142,7 +142,7 @@ export default function TemplateReel() {
         </span>
       </a>
 
-      <ol className="reel-strip" aria-label="Templates">
+      <ol className="reel-strip" aria-label="Studio designs">
         {templates.map((x) => {
           const i = withVideo.indexOf(x);
           const on = i === active;
@@ -159,7 +159,7 @@ export default function TemplateReel() {
                 }}
                 data-no-scramble
               >
-                <span className="mono">T-{num(x.id)}</span>
+                <span className="mono">D-{num(x.id)}</span>
                 <span className="reel-pick-name">{x.title}</span>
                 {i < 0 && <span className="mono reel-soon">Video soon</span>}
                 {on && <span ref={bar} className="reel-bar" aria-hidden="true" />}
