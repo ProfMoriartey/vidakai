@@ -41,12 +41,8 @@ export const projects: Project[] = [
     featured: true,
     link: "https://winbrellafabrics.com",
     video: true,
-    desktopImages: [
-      "/work/winbrella/desktop-1.jpg",
-    ],
-    mobileImages: [
-      "/work/winbrella/phone-1.jpg",
-    ],
+    desktopImages: ["/work/winbrella/desktop-1.jpg"],
+    mobileImages: ["/work/winbrella/phone-1.jpg"],
   },
   {
     id: "menupedia",
@@ -85,16 +81,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "PostgreSQL", "Drizzle ORM", "TypeScript", "Tailwind CSS"],
     featured: true,
     link: "https://www.hangflow.org/en",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6OJMlmDKNKG6ckqyvRHalXJp5git4hIezrE2o",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6zkBcxesqKxupshmRtWILo36frlczNZM7DFHk",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6H75LW1CbAFpuQTcd0YD5lRSx3C7eLjKzW42P",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6Ar1xjEef48pv2jlJf3IMg9wBrLncisk0RoxD",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6Ap3CA3f48pv2jlJf3IMg9wBrLncisk0RoxDY",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6M0qkU8h4KC3usBz2P4nThki6NQbfSXJdgc58",
-    ],
+    video: true,
+    desktopImages: ["/work/hangflow/desktop-1.jpg"],
+    mobileImages: ["/work/hangflow/phone-1.jpg"],
   },
   {
     id: "tuzemen",
