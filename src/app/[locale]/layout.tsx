@@ -1,7 +1,7 @@
 import "~/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Instrument_Serif, Noto_Naskh_Arabic, Ruwudu } from "next/font/google";
+import { Aref_Ruqaa, Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Instrument_Serif, Noto_Naskh_Arabic } from "next/font/google";
 import Header from "~/components/site/Header";
 import SiteFooter from "~/components/site/SiteFooter";
 import ContactPanel from "~/components/site/ContactPanel";
@@ -15,10 +15,10 @@ import { getI18n } from "~/i18n/server";
 const serif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-instrument", display: "swap" });
 const sans = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-geist-mono", display: "swap" });
-// Arabic: Ruwudu for big headings (an editorial display face, the Arabic partner of Instrument Serif),
+// Arabic: Aref Ruqaa for headings and the words of the big statements (Ruqaa, everyday handwriting),
 // Noto Naskh Arabic for smaller serif text, IBM Plex Sans Arabic for text and labels. Only Arabic pages get them (see fontClasses below);
 // in each stack the Latin font comes first, so names like Winbrella keep their Latin design.
-const arabicDisplay = Ruwudu({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-ruwudu", display: "swap", preload: false });
+const arabicDisplay = Aref_Ruqaa({ subsets: ["arabic"], weight: "400", variable: "--font-ruqaa", display: "swap", preload: false });
 const arabicSerif = Noto_Naskh_Arabic({ subsets: ["arabic"], weight: "400", variable: "--font-naskh", display: "swap", preload: false });
 const arabicText = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500"], variable: "--font-plex-arabic", display: "swap", preload: false });
 

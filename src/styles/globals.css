@@ -278,12 +278,12 @@ html.is-leaving .site-footer {
 
 /* ---------- Arabic (and any right-to-left language)
    Fonts: the Latin face first, so Latin names keep their design; Arabic letters fall through to
-   Ruwudu (big headings, via --font-display), Noto Naskh Arabic (smaller serif text, where Ruwudu
-   gets cramped) and IBM Plex Sans Arabic (text and labels). They load on Arabic pages only.
+   Aref Ruqaa (headings and the big and small statement words, via --font-display), Noto Naskh Arabic
+   (smaller serif text) and IBM Plex Sans Arabic (text and labels). They load on Arabic pages only.
    Arabic has no capitals, so the big statements rely on size; letter-spacing is removed because
    it pulls joined Arabic letters apart. */
 html[lang="ar"] {
-  --font-display: var(--font-instrument), var(--font-ruwudu), "Times New Roman", serif;
+  --font-display: var(--font-instrument), var(--font-ruqaa), "Times New Roman", serif;
   --font-serif: var(--font-instrument), var(--font-naskh), "Times New Roman", serif;
   --font-sans: var(--font-geist), var(--font-plex-arabic), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), var(--font-plex-arabic), ui-monospace, monospace;
@@ -294,10 +294,8 @@ html[lang="ar"] {
 html[lang="ar"] .display:lang(ar) {
   line-height: 1.3;
 }
-/* Arabic letters sit lower than Latin capitals, so the small statement words need more size to read,
-   and they use the text serif (Naskh), which holds up at this size better than the display face */
+/* Arabic letters sit lower than Latin capitals, so the small statement words need more size to read */
 html[lang="ar"] .tiny:lang(ar) {
-  font-family: var(--font-serif);
   font-size: 1.5rem;
   line-height: 1.4;
   @media (max-width: 1023px) {
