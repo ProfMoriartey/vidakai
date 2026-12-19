@@ -9,8 +9,8 @@ import { steps } from "~/data/site";
 import { decode, flicker, isDesktop, pixelDissolve, reducedMotion } from "~/lib/motion";
 
 const INTERVAL = 6500;
-// The four client sites, in this order.
-const HERO = ["winbrella", "menupedia", "hangflow", "tuzemen"];
+// The client sites, in this order.
+const HERO = ["winbrella", "menupedia", "hangflow", "tuzemen", "detour"];
 const slides = HERO.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p);
 
 // Where the labels sit on the 1440×800 composition (percent of the hero box),

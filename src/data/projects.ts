@@ -21,12 +21,14 @@ export interface Project {
    * and a .jpg poster); they replace the first screenshots on cards. See docs/project-video-prompt.md.
    */
   video?: boolean;
+  /** Kept here but left off the site: every list, the sitemap and its own page. */
+  hidden?: boolean;
 }
 
 /** Path of a project's clip without the extension. */
 export const clip = (p: Project, size: "desktop" | "phone") => `/work/${p.id}/${p.id}-${size}`;
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     id: "winbrella",
     title: "Winbrella Fabrics",
@@ -106,6 +108,7 @@ export const projects: Project[] = [
       "Only free slots are shown, and the server checks again before saving, so two patients can’t book the same time. Staff manage doctors, services, working hours and days off from an admin panel.",
     ],
     tags: ["Next.js", "Next-Intl", "date-fns", "Zod", "TypeScript", "PostgreSQL", "Drizzle ORM", "Tailwind CSS"],
+    hidden: true,
     featured: false,
     link: "https://hayat-goz.vercel.app/en",
     desktopImages: [
@@ -130,6 +133,7 @@ export const projects: Project[] = [
       "Every AI answer is checked against a strict format before it is saved, so incomplete or malformed output never reaches a patient’s record. Each session can be reviewed and downloaded as a PDF, and the app can be installed on a phone or computer.",
     ],
     tags: ["Next.js", "PostgreSQL", "Clerk", "TypeScript", "Drizzle ORM", "Tailwind CSS"],
+    hidden: true,
     featured: false,
     link: "https://hastory.vercel.app",
     desktopImages: [
@@ -161,3 +165,6 @@ export const projects: Project[] = [
     mobileImages: ["/work/detour/phone-1.jpg"],
   },
 ];
+
+/** The projects shown on the site. */
+export const projects = allProjects.filter((p) => !p.hidden);
