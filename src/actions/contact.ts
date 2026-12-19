@@ -3,12 +3,15 @@
 import { headers } from "next/headers";
 import nodemailer from "nodemailer";
 import { env } from "~/env";
+import { isLocale, localeInfo } from "~/i18n/config";
+import type { ContactMessage } from "~/i18n/dictionaries";
 import { contactEmailHtml, contactSchema, isRateLimited } from "~/lib/contact";
 
+// Messages are codes (keys of contact.messages in the dictionaries); the form shows them in the visitor's language.
 export interface ContactFormState {
   status: "idle" | "success" | "error";
-  message: string;
-  fieldErrors?: Partial<Record<"name" | "email" | "message", string>>;
+  message?: ContactMessage;
+  fieldErrors?: Partial<Record<"name" | "email" | "message", ContactMessage>>;
 }
 
 export async function sendContactEmail(
@@ -25,24 +28,30 @@ export async function sendContactEmail(
   if (!parsed.success) {
     const errors = parsed.error.flatten().fieldErrors;
     // A filled honeypot gets a quiet fake success so bots learn nothing.
-    if (errors.company) return { status: "success", message: "Thanks, your message is on its way." };
+    if (errors.company) return { status: "success", message: "quietSuccess" };
+    const code = (e?: string[]) => e?.[0] as ContactMessage | undefined;
     return {
       status: "error",
-      message: "Please check the highlighted fields.",
-      fieldErrors: { name: errors.name?.[0], email: errors.email?.[0], message: errors.message?.[0] },
+      message: "checkFields",
+      fieldErrors: { name: code(errors.name), email: code(errors.email), message: code(errors.message) },
     };
   }
 
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip") ?? "unknown";
   if (isRateLimited(ip)) {
-    return { status: "error", message: "Too many messages in a short time. Please try again in a few minutes." };
+    return { status: "error", message: "rateLimited" };
   }
 
   if (!env.EMAIL_USER || !env.EMAIL_PASS) {
     console.error("Contact form: EMAIL_USER or EMAIL_PASS is not set");
-    return { status: "error", message: "The form isn't working right now. Please send an email instead." };
+    return { status: "error", message: "notConfigured" };
   }
+
+  // Which version of the site the message came from, so the reply can be in the same language.
+  const raw = formData.get("locale");
+  const locale = typeof raw === "string" ? raw : "";
+  const language = isLocale(locale) ? localeInfo[locale].name : undefined;
 
   const { name, email, message } = parsed.data;
   try {
@@ -53,12 +62,12 @@ export async function sendContactEmail(
         to: env.EMAIL_USER,
         replyTo: email,
         subject: `New enquiry from ${name.replace(/[\r\n]+/g, " ")}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-        html: contactEmailHtml(parsed.data),
+        text: `Name: ${name}\nEmail: ${email}${language ? `\nSite language: ${language}` : ""}\n\n${message}`,
+        html: contactEmailHtml(parsed.data, language),
       });
-    return { status: "success", message: "Thanks, your message has been sent. You'll get a reply by email." };
+    return { status: "success", message: "success" };
   } catch (error) {
     console.error("Contact form: send failed", error);
-    return { status: "error", message: "Sending failed. Please try again, or send an email instead." };
+    return { status: "error", message: "failed" };
   }
 }

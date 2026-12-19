@@ -4,16 +4,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "~/data/site";
+import { localeInfo, locales, switchLocalePath } from "~/i18n/config";
+import { useI18n } from "~/i18n/context";
+import { fmt } from "~/i18n/format";
 import { reducedMotion } from "~/lib/motion";
 import Logo from "./Logo";
 
 /**
  * Fixed header. Light over the hero film, then it takes the page colour.
  * On every page it comes down from above the screen in cascade: the logo first,
- * then the entries left to right, Contact last. The home page waits for its intro.
+ * then the entries left to right, Contact and the languages last. The home page waits for its intro.
  */
 export default function Header() {
   const pathname = usePathname();
+  const { locale, t, href } = useI18n();
   const [overDark, setOverDark] = useState(false);
   const [entered, setEntered] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -71,11 +75,12 @@ export default function Header() {
     };
   }, [menu]);
 
-  const items = [...navLinks];
+  const items = navLinks.map((l) => ({ href: href(l.href), label: t.nav[l.key] }));
+  const homeLabel = fmt(t.common.homeLabel, { name: site.name });
   return (
     <header className={`site-header ${overDark && !menu ? "is-over-dark" : ""} ${entered ? "is-in" : ""} ${menu ? "menu-open" : ""}`}>
-      <nav aria-label="Main" className="site-header-row">
-        <Link href="/" className="hd-item hd-brand" style={{ "--i": 0 } as React.CSSProperties} aria-label={`${site.name}, home`} data-no-scramble>
+      <nav aria-label={t.nav.main} className="site-header-row">
+        <Link href={href("/")} className="hd-item hd-brand" style={{ "--i": 0 } as React.CSSProperties} aria-label={homeLabel} data-no-scramble>
           <Logo />
           <span className="hd-word">{site.name}</span>
         </Link>
@@ -89,8 +94,27 @@ export default function Header() {
         </ul>
 
         <button type="button" className="hd-item hd-contact" data-contact data-scramble style={{ "--i": items.length + 1 } as React.CSSProperties}>
-          Contact
+          {t.nav.contact}
         </button>
+
+        {/* The same page in each language; the current one is marked and not a link. */}
+        <ul className="hd-item hd-lang" aria-label={t.common.language} style={{ "--i": items.length + 2 } as React.CSSProperties}>
+          {locales.map((l) => (
+            <li key={l}>
+              {l === locale ? (
+                <span className="hd-lang-on" aria-current="true" title={localeInfo[l].name}>
+                  <span aria-hidden="true">{localeInfo[l].short}</span>
+                  <span className="sr-only">{localeInfo[l].name}</span>
+                </span>
+              ) : (
+                <Link href={switchLocalePath(pathname, l)} hrefLang={l} lang={l} title={localeInfo[l].name} onClick={() => setMenu(false)}>
+                  <span aria-hidden="true">{localeInfo[l].short}</span>
+                  <span className="sr-only">{localeInfo[l].name}</span>
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
 
         <button
           ref={menuBtn}
@@ -101,7 +125,7 @@ export default function Header() {
           aria-controls="phone-menu"
           onClick={() => setMenu((v) => !v)}
         >
-          {menu ? "Close" : "Menu"}
+          {menu ? t.nav.close : t.nav.menu}
         </button>
       </nav>
 
@@ -116,11 +140,11 @@ export default function Header() {
           ))}
           <li>
             <button type="button" data-contact onClick={() => setMenu(false)}>
-              Contact
+              {t.nav.contact}
             </button>
           </li>
         </ul>
-        <p className="mono">{site.email}</p>
+        <p className="mono" lang="en">{site.email}</p>
       </div>
     </header>
   );

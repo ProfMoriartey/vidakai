@@ -36,6 +36,19 @@ The contact form now opens as a side card from the header's Contact button, the 
 - **Data:** each project has a new `highlight` field (a few words for the home page list).
 - **Brand rule:** in `PRODUCT.md`, the "dark only" rule is replaced by the new look.
 
+## Languages (English and Turkish)
+
+- **Addresses:** English stays at the root (`/`, `/work`, `/work/winbrella`); Turkish is under `/tr` (`/tr`, `/tr/work`, …). `/en/…` redirects to the address without the prefix. `src/middleware.ts` does this; the pages themselves live in `src/app/[locale]/`.
+- **Switcher:** "EN / TR" at the top right, after Contact (on phones, before Menu). It opens the same page in the other language.
+- **Where the words are:** every interface string is in `src/i18n/dictionaries/en.ts` and `tr.ts`. Project text in English stays in `src/data/projects.ts`; the Turkish version of each project is under `projects` in `tr.ts`. A missing Turkish string fails the build, so nothing shows up half-translated.
+- **New project:** write it in `projects.ts` as before, then add its Turkish `sector`, `summary`, `highlight` and `content` under its id in `tr.ts`. Until then it shows in English on the Turkish site.
+- **Big statements** (About, Offer): each line alternates big text and `{ small: "…" }` words. Two big pieces in a row run together without a space, so merge them into one string.
+- **Capitals:** pages in Turkish capitalise the Turkish way (i → İ). English names (project titles, tech tags, URLs, the email address) are marked `lang="en"` so they stay WINBRELLA, not WİNBRELLA.
+- **Contact form:** the server sends back message codes and the form shows them in the visitor's language. The email you receive says which site language the message came from.
+- **SEO:** each page has a canonical address and hreflang links to its other version. The sitemap lists both languages, and the share image is drawn in each language.
+
+**Adding Arabic later:** add `"ar"` to `src/i18n/config.ts` with `dir: "rtl"`, write `src/i18n/dictionaries/ar.ts` (TypeScript lists every missing key) and register it in `dictionaries/index.ts`. `<html dir>` follows the config. Still to do for Arabic: an Arabic font (Instrument Serif and Geist have no Arabic letters), and turning the remaining left/right CSS (about 20 rules, mostly in `home.css` and the hero label positions) into start/end. The header's rules are already start/end.
+
 ## Check before merging
 
 1. **Highlights** in `src/data/projects.ts`. Each was taken from that project's own text, but check the wording:

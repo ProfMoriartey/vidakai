@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useI18n } from "~/i18n/context";
+import { fmt } from "~/i18n/format";
 
 type View = "desktop" | "mobile";
 
@@ -19,6 +21,8 @@ export default function ProjectGallery({
   desktopImages: string[];
   mobileImages: string[];
 }) {
+  const { locale, t } = useI18n();
+  const g = t.gallery;
   const [view, setView] = useState<View>("desktop");
   const [index, setIndex] = useState(0);
   // Every screenshot is mounted at once (stacked, hidden) so it has loaded before it's shown.
@@ -47,7 +51,7 @@ export default function ProjectGallery({
   const visibleKey = loaded.has(currentKey) || !under ? currentKey : under;
 
   if (!images[shown]) {
-    return <div className="gal-empty mono">No screenshots yet</div>;
+    return <div className="gal-empty mono">{g.empty}</div>;
   }
 
   const show = (nextView: View, nextIndex: number) => {
@@ -70,10 +74,10 @@ export default function ProjectGallery({
   return (
     <div className="gal">
       <div className="gal-bar">
-        <div role="group" aria-label="Screenshot size" className="gal-tabs">
+        <div role="group" aria-label={g.size} className="gal-tabs">
           {(["desktop", "mobile"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} className={tab(v)} onClick={() => show(v, shown)}>
-              {v === "desktop" ? "Desktop" : "Mobile"}
+              {v === "desktop" ? g.desktop : g.mobile}
             </button>
           ))}
         </div>
@@ -99,7 +103,11 @@ export default function ProjectGallery({
                   <Image
                     key={key}
                     src={src}
-                    alt={isCurrent ? `${title}, ${v} screenshot ${i + 1} of ${images.length}` : ""}
+                    alt={
+                      isCurrent
+                        ? fmt(g.alt, { title, view: (v === "desktop" ? g.desktop : g.mobile).toLocaleLowerCase(locale), i: i + 1, n: images.length })
+                        : ""
+                    }
                     aria-hidden={isCurrent ? undefined : true}
                     fill
                     sizes={SIZES[v]}
@@ -123,7 +131,7 @@ export default function ProjectGallery({
                 key={d}
                 type="button"
                 onClick={() => go(d)}
-                aria-label={d < 0 ? "Previous screenshot" : "Next screenshot"}
+                aria-label={d < 0 ? g.previous : g.next}
                 className="gal-arrow"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="rtl:-scale-x-100">

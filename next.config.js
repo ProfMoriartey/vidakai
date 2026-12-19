@@ -19,7 +19,10 @@ const config = {
       },
     // Detour was listed as "QR Code Generator" at /work/qr-code.
     async redirects() {
-      return [{ source: "/work/qr-code", destination: "/work/detour", permanent: true }];
+      return [
+        { source: "/work/qr-code", destination: "/work/detour", permanent: true },
+        { source: "/tr/work/qr-code", destination: "/tr/work/detour", permanent: true },
+      ];
     },
 };
 

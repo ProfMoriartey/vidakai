@@ -1,29 +1,35 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { projects } from "~/data/projects";
+import { projects as allVisible } from "~/data/projects";
 import ProjectGallery from "~/components/ProjectGallery";
 import { Lift, Rise, RiseLines } from "~/components/motion/Rise";
+import { languageAlternates, localePath } from "~/i18n/config";
+import { getI18n } from "~/i18n/server";
+
+type Props = { params: Promise<{ locale: string; id: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
+  return allVisible.map((p) => ({ id: p.id }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
+  const { locale, projects } = await getI18n(params);
   const p = projects.find((x) => x.id === id);
   if (!p) return {};
   return {
     title: p.title,
     description: p.summary,
-    alternates: { canonical: `/work/${p.id}` },
+    alternates: { canonical: localePath(locale, `/work/${p.id}`), languages: languageAlternates(`/work/${p.id}`) },
   };
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ProjectPage({ params }: Props) {
   const { id } = await params;
+  const { t, projects, href } = await getI18n(params);
   const index = projects.findIndex((p) => p.id === id);
   const project = projects[index];
   if (!project) notFound();
@@ -31,15 +37,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
   return (
     <article className="page case" aria-labelledby="page-title">
-      <nav aria-label="Back" className="case-back mono">
-        <Link href="/work">← All projects</Link>
+      <nav aria-label={t.project.back} className="case-back mono">
+        <Link href={href("/work")}>{t.project.allProjects}</Link>
         <span>
           {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
         </span>
       </nav>
 
       <header className="case-head">
-        <RiseLines as="h1" id="page-title" className="display case-title" lines={[project.title]} />
+        <RiseLines as="h1" id="page-title" className="display case-title" lines={[<span key="t" lang={project.titleLang}>{project.title}</span>]} />
         <div className="case-facts">
           <Rise as="p" className="mono" delay={120}>
             {project.sector}
@@ -65,11 +71,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </div>
 
           <div className="case-tags">
-            <h2 className="mono">Built with</h2>
-            <ul>
-              {project.tags.map((t) => (
-                <li key={t} className="rule-draw">
-                  {t}
+            <h2 className="mono">{t.project.builtWith}</h2>
+            <ul lang="en">
+              {project.tags.map((tag) => (
+                <li key={tag} className="rule-draw">
+                  {tag}
                 </li>
               ))}
             </ul>
@@ -77,17 +83,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
           <Lift>
             <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-ink">
-              Visit the live site
-              <span className="sr-only"> (opens in a new tab)</span>
+              {t.project.visit}
+              <span className="sr-only">{t.common.newTab}</span>
               <span aria-hidden="true">↗</span>
             </a>
           </Lift>
         </div>
       </div>
 
-      <Link href={`/work/${next.id}`} className="case-next" data-no-scramble>
-        <span className="mono">Next project</span>
-        <span className="display">{next.title}</span>
+      <Link href={href(`/work/${next.id}`)} className="case-next" data-no-scramble>
+        <span className="mono">{t.project.next}</span>
+        <span className="display" lang={next.titleLang}>{next.title}</span>
       </Link>
     </article>
   );

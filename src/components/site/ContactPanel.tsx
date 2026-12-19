@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ContactForm from "~/components/ContactForm";
 import { site } from "~/data/site";
+import { useI18n } from "~/i18n/context";
 
 /**
  * The contact card. Anything marked data-contact, or any link to #contact, opens it:
@@ -16,10 +17,11 @@ export default function ContactPanel() {
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
+  const { t } = useI18n();
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const t = (e.target as Element).closest?.("[data-contact], a[href='#contact'], a[href='/#contact']");
+      const t = (e.target as Element).closest?.("[data-contact], a[href$='#contact']");
       if (!t) return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -76,25 +78,25 @@ export default function ContactPanel() {
       <div className="contact-veil" onClick={() => setOpen(false)} aria-hidden="true" />
       <div ref={panel} className="contact-card" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <div className="contact-top cc-item" style={{ "--k": 0 } as React.CSSProperties}>
-          <span className="mono">Contact</span>
+          <span className="mono">{t.nav.contact}</span>
           <button type="button" className="mono contact-close" onClick={() => setOpen(false)}>
-            Close
+            {t.nav.close}
           </button>
         </div>
         <h2 id="contact-title" className="display contact-title">
           <span className="rise">
             <span className="rise-in" style={{ "--d": "180ms" } as React.CSSProperties}>
-              Start your
+              {t.contact.title[0]}
             </span>
           </span>
           <span className="rise">
             <span className="rise-in" style={{ "--d": "260ms" } as React.CSSProperties}>
-              website.
+              {t.contact.title[1]}
             </span>
           </span>
         </h2>
         <p className="contact-lead cc-item" style={{ "--k": 2 } as React.CSSProperties}>
-          Describe your business and what the site needs to do. Every message gets a personal reply.
+          {t.contact.lead}
         </p>
         <div className="cc-item" style={{ "--k": 3 } as React.CSSProperties}>
           <ContactForm />
@@ -102,9 +104,9 @@ export default function ContactPanel() {
         <dl className="contact-direct cc-item" style={{ "--k": 4 } as React.CSSProperties}>
           {site.email && (
             <div>
-              <dt className="mono">Email</dt>
+              <dt className="mono">{t.contact.email}</dt>
               <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={`mailto:${site.email}`} lang="en">{site.email}</a>
               </dd>
             </div>
           )}

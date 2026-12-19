@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { projects } from "~/data/projects";
-import { site } from "~/data/site";
+import { useI18n } from "~/i18n/context";
 import { Lift, Rise } from "~/components/motion/Rise";
 
 /**
@@ -12,6 +11,7 @@ import { Lift, Rise } from "~/components/motion/Rise";
  * from mouseenter, so it stays right when the page scrolls under a still cursor.
  */
 export default function Clients() {
+  const { t, projects, href } = useI18n();
   const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -61,17 +61,17 @@ export default function Clients() {
     <section className="clients" aria-labelledby="clients-title">
       <div className="cl-intro">
         <h2 id="clients-title" className="sr-only">
-          Projects
+          {t.clients.heading}
         </h2>
         <Rise as="p" className="small cl-lead">
-          {site.description}
+          {t.meta.description}
         </Rise>
         <Rise as="p" className="mono cl-est" delay={120}>
-          Bursa, Turkey
+          {t.clients.city}
         </Rise>
         <Lift delay={300}>
-          <Link href="/work" className="btn-ink">
-            All projects
+          <Link href={href("/work")} className="btn-ink">
+            {t.clients.all}
           </Link>
         </Lift>
       </div>
@@ -79,9 +79,9 @@ export default function Clients() {
       <ul ref={list} className="cl-list">
         {projects.map((p, i) => (
           <li key={p.id} className="cl-row rule-draw">
-            <Link href={`/work/${p.id}`} className="cl-link" data-no-scramble>
+            <Link href={href(`/work/${p.id}`)} className="cl-link" data-no-scramble>
               <Rise as="span" className="cl-name" delay={i * 40}>
-                {p.title}
+                <span lang={p.titleLang}>{p.title}</span>
               </Rise>
               <Rise as="span" className="cl-hl" delay={60 + i * 40}>
                 {p.highlight}

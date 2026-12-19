@@ -3,13 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { clip, projects } from "~/data/projects";
+import { clip } from "~/data/projects";
+import { useI18n } from "~/i18n/context";
+import { fmt } from "~/i18n/format";
 import LoopVideo from "~/components/motion/LoopVideo";
 import { reducedMotion } from "~/lib/motion";
 import { Rise } from "~/components/motion/Rise";
 
 const PICKS = ["menupedia", "tuzemen", "hangflow", "winbrella"];
-const phones = PICKS.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p && p.mobileImages[0]);
 // How much faster than the page each picture travels inside its frame
 const K = [0.1, 0.16, 0.08, 0.13];
 
@@ -19,6 +20,8 @@ const K = [0.1, 0.16, 0.08, 0.13];
  * Over a frame, a small plate follows the pointer.
  */
 export default function Phones() {
+  const { t, projects, href } = useI18n();
+  const phones = PICKS.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p && p.mobileImages[0]);
   const row = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLSpanElement>(null);
   const [over, setOver] = useState<number | null>(null);
@@ -93,7 +96,7 @@ export default function Phones() {
       {phones.map((p, i) => (
         <Link
           key={p!.id}
-          href={`/work/${p!.id}`}
+          href={href(`/work/${p!.id}`)}
           className="ph"
           onPointerEnter={() => setOver(i)}
           data-no-scramble
@@ -106,7 +109,7 @@ export default function Phones() {
               ) : (
                 <Image
                   src={p!.mobileImages[0]!}
-                  alt={`${p!.title} on a phone`}
+                  alt={fmt(t.work.phoneAlt, { title: p!.title })}
                   fill
                   sizes="(min-width: 1024px) 24vw, 50vw"
                 />
@@ -114,7 +117,7 @@ export default function Phones() {
             </span>
           </span>
           <Rise as="span" className="ph-title" delay={i * 80}>
-            {p!.title}
+            <span lang={p!.titleLang}>{p!.title}</span>
           </Rise>
           <Rise as="span" className="ph-sector" delay={60 + i * 80}>
             {p!.sector}
@@ -122,8 +125,8 @@ export default function Phones() {
         </Link>
       ))}
       <span ref={plate} className={`ph-plate mono ${over !== null ? "is-on" : ""}`} aria-hidden="true">
-        <span>View project</span>
-        <span>{over !== null ? phones[over]!.title : ""}</span>
+        <span>{t.hero.viewProject}</span>
+        <span lang={over !== null ? phones[over]!.titleLang : undefined}>{over !== null ? phones[over]!.title : ""}</span>
       </span>
     </div>
   );

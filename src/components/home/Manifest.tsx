@@ -1,36 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "~/i18n/context";
 import { reducedMotion } from "~/lib/motion";
 
-// The studio, written as a config file. It types itself out like a terminal once,
-// when it comes into view. Comments (#) and keys are tinted; everything else is plain.
-const SOURCE = `# studio.yml
-# how a website gets made here
-
-studio:
-  name: Vidakai Studio
-  city: Bursa, TR
-  languages: [en, ar, tr]
-
-offer:
-  studio_design: from 1 week
-  custom_build: from 3 weeks
-
-steps:
-  - brief     # day 1
-  - design    # days 2–3
-  - build     # days 3–6
-  - launch    # day 7
-
-included:
-  - design, build, hosting, launch
-  - phones, tablets, desktops
-  - contact form, email, whatsapp
-  - titles, descriptions, sitemap
-  - arabic and rtl on request
-
-contact: one point, brief to launch`;
+// The studio, written as a config file (manifest.source in the dictionaries). It types itself out
+// like a terminal once, when it comes into view. Comments (#) and keys are tinted; everything else is plain.
 
 function paint(text: string) {
   return text.split("\n").map((line, i) => {
@@ -58,6 +33,8 @@ function paint(text: string) {
 }
 
 export default function Manifest() {
+  const { t } = useI18n();
+  const SOURCE = t.manifest.source;
   const ref = useRef<HTMLPreElement>(null);
   const [n, setN] = useState(0);
   const [started, setStarted] = useState(false);
@@ -77,7 +54,7 @@ export default function Manifest() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!started) return;
@@ -97,7 +74,7 @@ export default function Manifest() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [started]);
+  }, [started]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const done = n >= SOURCE.length;
   return (
@@ -106,10 +83,7 @@ export default function Manifest() {
         {paint(SOURCE.slice(0, n))}
         {!done && <span className="yml-cursor" />}
       </pre>
-      <p className="sr-only">
-        Vidakai Studio, Bursa, Turkey. Languages: English, Arabic, Turkish. Studio design from 1 week, custom build from 3
-        weeks. Steps: brief, design, build, launch.
-      </p>
+      <p className="sr-only">{t.manifest.summary}</p>
     </div>
   );
 }

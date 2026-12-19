@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { navLinks, site, steps } from "~/data/site";
+import { navLinks, site } from "~/data/site";
+import { useI18n } from "~/i18n/context";
+import { fmt } from "~/i18n/format";
 import { decode, isDesktop, reducedMotion } from "~/lib/motion";
 import Logo from "./Logo";
 
@@ -14,6 +16,10 @@ const ORDER = [1, 2, 0, 3];
  * barely moves, and the four process circles grow out of their line one after another.
  */
 export default function SiteFooter() {
+  const { locale, t, href } = useI18n();
+  const steps = t.steps;
+  // toLocaleUpperCase: Turkish capitals keep their dots (i → İ)
+  const upper = (s: string) => s.toLocaleUpperCase(locale);
   const root = useRef<HTMLElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const circles = useRef<(HTMLSpanElement | null)[]>([]);
@@ -42,7 +48,7 @@ export default function SiteFooter() {
       });
       if (!labelled && p > 0.8) {
         labelled = true;
-        labels.current.forEach((l, i) => l && void decode(l, steps[i]!.title.toUpperCase(), 600, i * 120));
+        labels.current.forEach((l, i) => l && void decode(l, upper(steps[i]!.title), 600, i * 120));
       }
     };
     const kick = () => {
@@ -56,7 +62,8 @@ export default function SiteFooter() {
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
     };
-  }, []);
+    // the tree remounts when the language changes, so this runs once per language
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const year = new Date().getFullYear();
   return (
@@ -64,11 +71,11 @@ export default function SiteFooter() {
       <div ref={inner} className="sf-inner">
         <div className="sf-top">
           <p className="display sf-cta">
-            <span>Start your</span>
-            <span>website.</span>
+            <span>{t.footer.cta[0]}</span>
+            <span>{t.footer.cta[1]}</span>
           </p>
           <button type="button" className="btn-light" data-contact data-scramble>
-            Contact
+            {t.nav.contact}
           </button>
         </div>
 
@@ -77,7 +84,7 @@ export default function SiteFooter() {
             <span key={s.title} className="sf-step">
               <span ref={(n) => void (circles.current[i] = n)} className="sf-circle" />
               <span ref={(n) => void (labels.current[i] = n)} className="mono sf-label">
-                {s.title.toUpperCase()}
+                {upper(s.title)}
               </span>
             </span>
           ))}
@@ -85,31 +92,31 @@ export default function SiteFooter() {
 
         <div className="sf-cols">
           <div className="sf-brand">
-            <Link href="/" className="sf-logo" aria-label={`${site.name}, home`} data-no-scramble>
+            <Link href={href("/")} className="sf-logo" aria-label={fmt(t.common.homeLabel, { name: site.name })} data-no-scramble>
               <Logo />
               <span>{site.name}</span>
             </Link>
-            <p>{site.description}</p>
+            <p>{t.meta.description}</p>
           </div>
           <div>
-            <p className="mono sf-h">Index</p>
+            <p className="mono sf-h">{t.footer.index}</p>
             <ul>
               <li>
-                <Link href="/">Home</Link>
+                <Link href={href("/")}>{t.footer.home}</Link>
               </li>
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
+                  <Link href={href(l.href)}>{t.nav[l.key]}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="mono sf-h">Contact</p>
+            <p className="mono sf-h">{t.footer.contact}</p>
             <ul>
               {site.email && (
                 <li>
-                  <a href={`mailto:${site.email}`}>Email</a>
+                  <a href={`mailto:${site.email}`}>{t.contact.email}</a>
                 </li>
               )}
               {site.whatsapp && (
@@ -129,13 +136,13 @@ export default function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="mono sf-h">Studio</p>
+            <p className="mono sf-h">{t.footer.studio}</p>
             <ul>
-              <li>Bursa, Turkey</li>
-              <li>English, Arabic, Turkish</li>
+              <li>{t.footer.city}</li>
+              <li>{t.footer.languages}</li>
             </ul>
           </div>
-          <p className="sf-copy mono">
+          <p className="sf-copy mono" lang="en">
             ©{year} {site.name}
           </p>
         </div>

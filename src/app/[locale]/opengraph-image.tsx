@@ -1,11 +1,21 @@
 import { ImageResponse } from "next/og";
 import { site } from "~/data/site";
+import { locales } from "~/i18n/config";
+import { getI18n } from "~/i18n/server";
 
-export const alt = "Vidakai Studio: websites for your business, designed, built and launched";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
-export default function Image() {
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateImageMetadata({ params }: Props) {
+  const { t } = await getI18n(params);
+  return [{ id: "card", alt: t.meta.ogAlt, size, contentType }];
+}
+
+export default async function Image({ params }: Props) {
+  const { t } = await getI18n(params);
   return new ImageResponse(
     (
       <div
@@ -24,11 +34,11 @@ export default function Image() {
       >
         <div style={{ display: "flex", fontSize: 32, color: "#6e1f13" }}>{site.name}</div>
         <div style={{ display: "flex", fontSize: 76, fontWeight: 400, lineHeight: 1, maxWidth: 1000, textTransform: "uppercase", fontFamily: "serif" }}>
-          Websites for your business, designed, built and launched
+          {t.meta.ogTitle}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ width: 120, height: 4, background: "#2d6e7e" }} />
-          <div style={{ fontSize: 28, color: "#6e1f13" }}>Design · Build · Hosting · Launch</div>
+          <div style={{ fontSize: 28, color: "#6e1f13" }}>{t.meta.ogTagline}</div>
         </div>
       </div>
     ),

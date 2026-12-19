@@ -2,28 +2,37 @@
 
 import { useActionState } from "react";
 import { sendContactEmail, type ContactFormState } from "~/actions/contact";
+import { useI18n } from "~/i18n/context";
 
-const initial: ContactFormState = { status: "idle", message: "" };
+const initial: ContactFormState = { status: "idle" };
 
 export default function ContactForm() {
+  const { locale, t } = useI18n();
   const [state, action, pending] = useActionState(sendContactEmail, initial);
-  const err = state.fieldErrors ?? {};
+  // The server answers with message codes; the words come from this language's dictionary.
+  const say = (code?: keyof typeof t.contact.messages) => (code ? t.contact.messages[code] : undefined);
+  const err = {
+    name: say(state.fieldErrors?.name),
+    email: say(state.fieldErrors?.email),
+    message: say(state.fieldErrors?.message),
+  };
 
   if (state.status === "success") {
     return (
       <div role="status" className="cf-done">
-        <p className="small">Message sent.</p>
-        <p>{state.message}</p>
+        <p className="small">{t.contact.sent}</p>
+        <p>{say(state.message)}</p>
       </div>
     );
   }
 
   return (
     <form action={action} noValidate className="cf">
+      <input type="hidden" name="locale" value={locale} />
       {(["name", "email"] as const).map((n) => (
         <div key={n} className="cf-field">
           <label htmlFor={`contact-${n}`} className="mono">
-            {n === "name" ? "Your name*" : "Email*"}
+            {n === "name" ? t.contact.name : t.contact.emailField}
           </label>
           <input
             id={`contact-${n}`}
@@ -44,7 +53,7 @@ export default function ContactForm() {
       ))}
       <div className="cf-field">
         <label htmlFor="contact-message" className="mono">
-          About your business and the site you need*
+          {t.contact.message}
         </label>
         <textarea
           id="contact-message"
@@ -67,10 +76,10 @@ export default function ContactForm() {
         <input id="contact-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <button type="submit" disabled={pending} className="btn-light" data-scramble>
-        {pending ? "Sending…" : "Send message"}
+        {pending ? t.contact.sending : t.contact.send}
       </button>
       <p aria-live="polite" className={state.status === "error" ? "cf-error" : "sr-only"}>
-        {state.status === "error" ? state.message : ""}
+        {state.status === "error" ? say(state.message) : ""}
       </p>
     </form>
   );

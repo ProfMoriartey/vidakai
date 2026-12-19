@@ -23,7 +23,15 @@ export interface Project {
   video?: boolean;
   /** Kept here but left off the site: every list, the sitemap and its own page. */
   hidden?: boolean;
+  /**
+   * Set by localizeProjects: "en" while the title is the English brand name, so capitals follow
+   * English rules on other-language pages (WINBRELLA, not Turkish WİNBRELLA).
+   */
+  titleLang?: string;
 }
+
+/** The parts of a project that are written in words, and so translated. */
+export type ProjectText = Partial<Pick<Project, "title" | "sector" | "summary" | "highlight" | "content">>;
 
 /** Path of a project's clip without the extension. */
 export const clip = (p: Project, size: "desktop" | "phone") => `/work/${p.id}/${p.id}-${size}`;
@@ -166,5 +174,12 @@ const allProjects: Project[] = [
   },
 ];
 
-/** The projects shown on the site. */
+/** The projects shown on the site, in English. */
 export const projects = allProjects.filter((p) => !p.hidden);
+
+/**
+ * The visible projects with their text in another language (from that language's dictionary).
+ * Anything a translation leaves out stays in English.
+ */
+export const localizeProjects = (text: Record<string, ProjectText>): Project[] =>
+  projects.map((p) => ({ ...p, titleLang: text[p.id]?.title ? undefined : "en", ...text[p.id] }));
