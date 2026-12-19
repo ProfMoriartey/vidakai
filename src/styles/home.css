@@ -103,7 +103,7 @@ video.wk-img,
 .hl-plate {
   position: absolute;
   top: -0.1rem;
-  left: -0.4rem;
+  left: -0.4rem; /* physical: the hero places each label in mirrored coordinates itself */
   z-index: 1;
   display: grid;
   gap: 0.4rem;
@@ -125,6 +125,13 @@ video.wk-img,
 .hl-left .hl-link {
   flex-direction: row-reverse;
 }
+/* Right to left the row already starts on the right, so the dot sits next to the plate's corner the other way round */
+[dir="rtl"] .hl-left .hl-link {
+  flex-direction: row;
+}
+[dir="rtl"] .hl-right .hl-link {
+  flex-direction: row-reverse;
+}
 .hl.is-open .hl-plate {
   clip-path: inset(0 0 0 0);
   opacity: 1;
@@ -142,7 +149,7 @@ video.wk-img,
 }
 .hero-foot {
   position: absolute;
-  left: var(--gutter);
+  inset-inline-start: var(--gutter);
   bottom: 0.6rem;
   z-index: 4;
 }
@@ -159,7 +166,7 @@ video.wk-img,
 
 .hero-card {
   position: absolute;
-  right: var(--gutter);
+  inset-inline-end: var(--gutter);
   bottom: var(--gutter);
   z-index: 4;
   width: 17.5rem;
@@ -257,7 +264,8 @@ video.wk-img,
   .hl-plate {
     display: none;
   }
-  .hl-left .hl-link {
+  .hl-left .hl-link,
+  [dir="rtl"] .hl-right .hl-link {
     flex-direction: row;
   }
   .hero-card {
@@ -325,7 +333,7 @@ video.wk-img,
   }
   .cl-sector {
     font-size: 0.8125rem;
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -334,11 +342,11 @@ video.wk-img,
   display: block;
 }
 .statement .st-line:first-child {
-  padding-left: 30rem;
+  padding-inline-start: 30rem;
 }
 @media (max-width: 1023px) {
   .statement .st-line:first-child {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -599,7 +607,7 @@ body[data-tone="ink"] .yml-key {
   padding: 8rem var(--gutter) 9rem;
 }
 .offer-statement .st-line:first-child {
-  padding-left: 22rem;
+  padding-inline-start: 22rem;
 }
 .phones {
   position: relative;
@@ -726,9 +734,12 @@ body[data-tone="ink"] .yml-key {
 .reel.is-in .reel-stage {
   clip-path: inset(0 -10rem -10rem 0);
 }
+[dir="rtl"] .reel.is-in .reel-stage {
+  clip-path: inset(0 0 -10rem -10rem);
+}
 .reel-desk {
   display: block;
-  margin-right: 9rem;
+  margin-inline-end: 9rem;
   background: var(--color-ink);
   padding: 0 0.25rem 0.25rem;
 }
@@ -747,7 +758,7 @@ body[data-tone="ink"] .yml-key {
   background: color-mix(in srgb, var(--color-light) 45%, transparent);
 }
 .reel-url {
-  margin-left: 0.6rem;
+  margin-inline-start: 0.6rem;
   font-size: 0.625rem;
   opacity: 0.75;
 }
@@ -763,7 +774,7 @@ body[data-tone="ink"] .yml-key {
 .reel-phone {
   display: block;
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: -4rem;
   width: 14.5rem;
   padding: 0.45rem;
@@ -797,7 +808,7 @@ body[data-tone="ink"] .yml-key {
   border-top: 1px solid var(--rule);
   background: none;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: opacity 0.2s var(--ease-snap);
 }
@@ -819,7 +830,7 @@ body[data-tone="ink"] .yml-key {
 .reel-bar {
   position: absolute;
   top: -1px;
-  left: 0;
+  inset-inline-start: 0;
   width: 100%;
   height: 2px;
   background: currentColor;
@@ -892,7 +903,7 @@ body[data-tone="ink"] .yml-key {
     padding-block: 5rem 6rem;
   }
   .offer-statement .st-line:first-child {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
   .phones {
     grid-template-columns: 1fr 1fr;

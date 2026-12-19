@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LoopVideo from "~/components/motion/LoopVideo";
-import { clip, projects } from "~/data/projects";
-import { steps } from "~/data/site";
+import { clip } from "~/data/projects";
+import { localeInfo } from "~/i18n/config";
+import { useI18n } from "~/i18n/context";
 import { decode, flicker, isDesktop, pixelDissolve, reducedMotion } from "~/lib/motion";
 
 const INTERVAL = 6500;
 // The client sites, in this order.
 const HERO = ["winbrella", "menupedia", "hangflow", "tuzemen", "detour"];
-const slides = HERO.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p);
 
 // Where the labels sit on the 1440×800 composition (percent of the hero box),
 // and which side their description plate opens to.
@@ -36,6 +36,9 @@ function whenIntroReveals(fn: () => void) {
 }
 
 export default function Hero() {
+  const { locale, t, projects, href } = useI18n();
+  const steps = t.steps;
+  const slides = useMemo(() => HERO.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p), [projects]);
   const [current, setCurrent] = useState(0);
   const [entered, setEntered] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
@@ -53,9 +56,9 @@ export default function Hero() {
     () =>
       whenIntroReveals(() => {
         setEntered(true);
-        labelEls.current.forEach((l, i) => l && void decode(l, steps[i]!.title.toUpperCase(), 650, 250 + i * 140));
+        labelEls.current.forEach((l, i) => l && void decode(l, steps[i]!.title.toLocaleUpperCase(locale), 650, 250 + i * 140));
       }),
-    [],
+    [], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const next = useCallback(() => {
@@ -75,7 +78,7 @@ export default function Hero() {
       }).then(() => (busy.current = false));
     }
     setCurrent(to);
-  }, [current]);
+  }, [current, slides.length]);
 
   // the countdown: the card's bar fills over the interval; hovering the card holds it
   useEffect(() => {
@@ -170,24 +173,27 @@ export default function Hero() {
       <h1 id="hero-title" className="display hero-title">
         <span className="rise">
           <span className="rise-in" style={{ "--d": "120ms" } as React.CSSProperties}>
-            Websites for your business,
+            {t.hero.title[0]}
           </span>
         </span>
         <span className="rise">
           <span className="rise-in" style={{ "--d": "220ms" } as React.CSSProperties}>
-            designed, built and launched.
+            {t.hero.title[1]}
           </span>
         </span>
       </h1>
 
-      <ul className="hero-labels" aria-label="How a project runs">
+      <ul className="hero-labels" aria-label={t.hero.labels}>
         {steps.map((s, i) => {
           const pos = LABELS[i]!;
+          // Right to left, the composition is mirrored: the same distance from the right edge, plates opening the other way.
+          const rtl = localeInfo[locale].dir === "rtl";
+          const side = rtl ? (pos.side === "right" ? "left" : "right") : pos.side;
           return (
             <li
               key={s.title}
-              className={`hl ${open === i ? "is-open" : ""} hl-${pos.side}`}
-              style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+              className={`hl ${open === i ? "is-open" : ""} hl-${side}`}
+              style={rtl ? { right: `${pos.x}%`, top: `${pos.y}%` } : { left: `${pos.x}%`, top: `${pos.y}%` }}
               onMouseEnter={() => {
                 setOpen(i);
                 const l = labelEls.current[i];
@@ -205,7 +211,7 @@ export default function Hero() {
                 <span className="hl-dot" />
                 <span className="mono hl-num">0{i + 1}</span>
                 <span ref={(n) => void (labelEls.current[i] = n)} className="mono hl-text">
-                  {s.title.toUpperCase()}
+                  {s.title.toLocaleUpperCase(locale)}
                 </span>
               </a>
               <span className="hl-plate">
@@ -219,23 +225,23 @@ export default function Hero() {
 
       <div className="hero-foot">
         <a href="#work" className="mono hero-scroll">
-          Selected work ↓
+          {t.hero.scroll}
         </a>
       </div>
 
       <aside
         className="hero-card"
-        aria-label="Now showing"
+        aria-label={t.hero.nowShowing}
         onMouseEnter={() => (held.current = true)}
         onMouseLeave={() => (held.current = false)}
       >
         <div className="hc-top mono">
-          <span>Now showing</span>
+          <span>{t.hero.nowShowing}</span>
           <span>
             {String(current + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </span>
         </div>
-        <Link href={`/work/${p.id}`} className="hc-body" data-no-scramble>
+        <Link href={href(`/work/${p.id}`)} className="hc-body" data-no-scramble>
           <span className="hc-thumb">
             {p.video ? (
               <LoopVideo key={p.id} src={clip(p, "phone")} restart className="hc-img" />
@@ -246,9 +252,9 @@ export default function Hero() {
             )}
           </span>
           <span className="hc-text">
-            <span className="hc-title">{p.title}</span>
+            <span className="hc-title" lang={p.titleLang}>{p.title}</span>
             <span className="hc-sector">{p.sector}</span>
-            <span className="mono hc-cta">View project</span>
+            <span className="mono hc-cta">{t.hero.viewProject}</span>
           </span>
         </Link>
         <span className="hc-bar" aria-hidden="true">

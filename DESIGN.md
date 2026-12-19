@@ -57,7 +57,7 @@ Rules: text is ink on ground and light on ink or accent, nothing else. No black 
 ## Typography
 
 - **Display:** Instrument Serif, uppercase, 54px at 1440. Statements, the hero title, section titles, big numbers.
-- **Small words inside statements** (`.tiny`): the same serif at 12px, sitting in the gaps between the big words ("for", "on", "and"). This contrast is the signature of the page; keep it.
+- **Small words inside statements** (`.tiny`): the same serif at 18px (24px in Arabic, in Aref Ruqaa like the big words), sitting in the gaps between the big words ("for", "on", "and"). This contrast is the signature of the page; keep it.
 - **Small serif** (`.small`): lead paragraphs, project names, step descriptions.
 - **UI:** Geist at 12–14px for nav, body copy and tags.
 - **Labels** (`.mono`): Geist Mono, uppercase, 11px. Numbering, section labels, buttons, meta.

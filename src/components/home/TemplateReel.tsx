@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { templates } from "~/data/site";
+import { useI18n } from "~/i18n/context";
+import { fmt } from "~/i18n/format";
 import { isDesktop, reducedMotion } from "~/lib/motion";
 import { Rise } from "~/components/motion/Rise";
 
@@ -16,6 +18,8 @@ const num = (id: string) => id.replace("template-", "");
  * the visitor presses Play. Only the visible size is ever downloaded (preload="none").
  */
 export default function TemplateReel() {
+  const { t: tr } = useI18n();
+  const name = (id: string) => tr.templates[id]?.title ?? id;
   const root = useRef<HTMLDivElement>(null);
   const desk = useRef<HTMLVideoElement>(null);
   const phone = useRef<HTMLVideoElement>(null);
@@ -72,22 +76,24 @@ export default function TemplateReel() {
     <div ref={root} className={`reel ${inView ? "is-in" : ""}`}>
       <div className="reel-info">
         <Rise as="h3" className="mono offer-h">
-          See the designs move
+          {tr.reel.heading}
         </Rise>
         <p className="mono reel-num">
-          D-{num(t.id)} <span className="reel-of">/ {String(templates.length).padStart(2, "0")}</span>
+          <span dir="ltr">
+            D-{num(t.id)} <span className="reel-of">/ {String(templates.length).padStart(2, "0")}</span>
+          </span>
         </p>
         <p key={t.id} className="display reel-title">
-          {t.title}
+          {name(t.id)}
         </p>
-        <p className="reel-desc">{t.summary}</p>
+        <p className="reel-desc">{tr.templates[t.id]?.summary}</p>
         <div className="reel-actions">
           <a className="mono reel-link" href={t.url} target="_blank" rel="noopener noreferrer">
-            Open the live demo <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
+            {tr.reel.open} <span aria-hidden="true">↗</span>
+            <span className="sr-only">{tr.common.newTab}</span>
           </a>
           <button type="button" className="mono reel-toggle" onClick={() => setPlaying((p) => !p)} data-no-scramble>
-            {playing ? "Pause" : "Play"}
+            {playing ? tr.reel.pause : tr.reel.play}
           </button>
         </div>
       </div>
@@ -97,7 +103,7 @@ export default function TemplateReel() {
         href={t.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${t.title} studio design, live demo (opens in a new tab)`}
+        aria-label={fmt(tr.reel.stageLabel, { title: name(t.id) }) + tr.common.newTab}
         data-no-scramble
       >
         <span className="reel-desk">
@@ -105,7 +111,7 @@ export default function TemplateReel() {
             <i />
             <i />
             <i />
-            <span className="mono reel-url">{url}</span>
+            <span className="mono reel-url" lang="en" dir="ltr">{url}</span>
           </span>
           <video
             key={`${t.id}-desktop`}
@@ -142,7 +148,7 @@ export default function TemplateReel() {
         </span>
       </a>
 
-      <ol className="reel-strip" aria-label="Studio designs">
+      <ol className="reel-strip" aria-label={tr.reel.strip}>
         {templates.map((x) => {
           const i = withVideo.indexOf(x);
           const on = i === active;
@@ -159,9 +165,9 @@ export default function TemplateReel() {
                 }}
                 data-no-scramble
               >
-                <span className="mono">D-{num(x.id)}</span>
-                <span className="reel-pick-name">{x.title}</span>
-                {i < 0 && <span className="mono reel-soon">Video soon</span>}
+                <span className="mono" dir="ltr">D-{num(x.id)}</span>
+                <span className="reel-pick-name">{name(x.id)}</span>
+                {i < 0 && <span className="mono reel-soon">{tr.reel.soon}</span>}
                 {on && <span ref={bar} className="reel-bar" aria-hidden="true" />}
               </button>
             </li>

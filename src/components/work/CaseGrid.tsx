@@ -7,6 +7,7 @@ import { clip, type Project } from "~/data/projects";
 import LoopVideo from "~/components/motion/LoopVideo";
 import PixelImage, { PixelFrame } from "~/components/motion/PixelImage";
 import { Rise } from "~/components/motion/Rise";
+import { useI18n } from "~/i18n/context";
 
 /**
  * Case-study cards. Photos arrive in grain, the info lines rise with the same stagger.
@@ -23,6 +24,7 @@ export default function CaseGrid({
   layout?: "feature" | "even";
   headingLevel?: "h2" | "h3";
 }) {
+  const { href } = useI18n();
   const grid = useRef<HTMLDivElement>(null);
   // the phone clips that follow the cursor only play while it is over the grid
   const [hover, setHover] = useState(false);
@@ -80,7 +82,7 @@ export default function CaseGrid({
     <div ref={grid} className={`wk-grid wk-${layout}`}>
       {cases.map((p, i) => (
         <article key={p.id} className={`wk-card wk-${i}`}>
-          <Link href={`/work/${p.id}`} className="wk-link" data-no-scramble aria-label={`${p.title}: ${p.summary}`}>
+          <Link href={href(`/work/${p.id}`)} className="wk-link" data-no-scramble aria-label={`${p.title}: ${p.summary}`}>
             <div className="wk-media">
               {p.video ? (
                 <PixelFrame className="wk-frame" delay={(i % 3) * 140}>
@@ -114,13 +116,13 @@ export default function CaseGrid({
             <div className="wk-info">
               <div>
                 <Rise as={headingLevel} className="wk-name" delay={(i % 3) * 140}>
-                  {p.title}
+                  <span lang={p.titleLang}>{p.title}</span>
                 </Rise>
                 <Rise as="p" className="wk-meta" delay={(i % 3) * 140 + 60}>
                   {p.sector}
                 </Rise>
               </div>
-              <ul className="wk-tags">
+              <ul className="wk-tags" lang="en">
                 {p.tags.slice(0, 6).map((t, k) => (
                   <Rise as="li" key={t} delay={(i % 3) * 140 + 80 + k * 40}>
                     {t}

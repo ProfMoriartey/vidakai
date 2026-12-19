@@ -107,7 +107,7 @@
 /* ---------- type */
 
 @utility display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display, var(--font-serif));
   font-weight: 400;
   font-size: 3.375rem;
   line-height: 0.98;
@@ -120,8 +120,8 @@
 
 /* The small words set inside a big statement */
 @utility tiny {
-  font-family: var(--font-serif);
-  font-size: 0.75rem;
+  font-family: var(--font-display, var(--font-serif));
+  font-size: 1.125rem;
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
@@ -129,7 +129,7 @@
   display: inline-block;
   padding-inline: 0.75rem;
   @media (max-width: 1023px) {
-    font-size: 0.875rem;
+    font-size: 1rem;
     padding-inline: 0.4rem;
   }
 }
@@ -275,3 +275,45 @@ html.is-leaving .site-footer {
   }
 }
 
+
+/* ---------- Arabic (and any right-to-left language)
+   Fonts: the Latin face first, so Latin names keep their design; Arabic letters fall through to
+   Aref Ruqaa (headings and the big and small statement words, via --font-display), Noto Naskh Arabic
+   (smaller serif text) and IBM Plex Sans Arabic (text and labels). They load on Arabic pages only.
+   Arabic has no capitals, so the big statements rely on size; letter-spacing is removed because
+   it pulls joined Arabic letters apart.
+   The Latin fonts are named here without their fallback faces ("Instrument Serif Fallback" and the
+   like): those point at the system's Times New Roman and Arial, which carry Arabic letters on
+   Windows and macOS and would draw the Arabic before the Arabic fonts are reached. */
+html[lang="ar"] {
+  --font-display: "Instrument Serif", var(--font-ruqaa), "Times New Roman", serif;
+  --font-serif: "Instrument Serif", var(--font-naskh), "Times New Roman", serif;
+  --font-sans: "Geist", var(--font-plex-arabic), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", var(--font-plex-arabic), ui-monospace, monospace;
+}
+*:lang(ar) {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] .display:lang(ar) {
+  line-height: 1.3;
+}
+/* Arabic letters sit lower than Latin capitals, so the small statement words need more size to read */
+html[lang="ar"] .tiny:lang(ar) {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  @media (max-width: 1023px) {
+    font-size: 1.25rem;
+  }
+}
+html[lang="ar"] .mono:lang(ar) {
+  line-height: 1.5;
+}
+html[lang="ar"] .rise {
+  overflow-clip-margin: 0.35em;
+}
+/* things that grow from the start edge start on the right */
+[dir="rtl"] .rule-draw::after,
+[dir="rtl"] .hc-bar > span,
+[dir="rtl"] .reel-bar {
+  transform-origin: right;
+}

@@ -1,36 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "~/i18n/context";
 import { reducedMotion } from "~/lib/motion";
 
-// The studio, written as a config file. It types itself out like a terminal once,
-// when it comes into view. Comments (#) and keys are tinted; everything else is plain.
-const SOURCE = `# studio.yml
-# how a website gets made here
+// The studio, written as a config file (manifest.source in the dictionaries). It types itself out
+// like a terminal once, when it comes into view. Comments (#) and keys are tinted; everything else is plain.
 
-studio:
-  name: Vidakai Studio
-  city: Bursa, TR
-  languages: [en, ar, tr]
-
-offer:
-  studio_design: from 1 week
-  custom_build: from 3 weeks
-
-steps:
-  - brief     # day 1
-  - design    # days 2–3
-  - build     # days 3–6
-  - launch    # day 7
-
-included:
-  - design, build, hosting, launch
-  - phones, tablets, desktops
-  - contact form, email, whatsapp
-  - titles, descriptions, sitemap
-  - arabic and rtl on request
-
-contact: one point, brief to launch`;
+// Arabic phrases (with the digits and spaces inside them) are isolated, so in the left-to-right
+// code each one reads right to left in its place instead of reordering the whole line.
+const ARABIC_RUN = /([\u0600-\u06FF](?:[\u0600-\u06FF\s0-9–]*[\u0600-\u06FF0-9])?)/;
+const iso = (text: string) =>
+  text.split(ARABIC_RUN).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
 
 function paint(text: string) {
   return text.split("\n").map((line, i) => {
@@ -45,12 +26,12 @@ function paint(text: string) {
             {m[1]}
             <span className="yml-key">{m[2]}</span>
             {m[3]}
-            {m[4]}
+            {iso(m[4]!)}
           </>
         ) : (
-          code
+          iso(code)
         )}
-        {note && <span className="yml-note">{note}</span>}
+        {note && <span className="yml-note">{iso(note)}</span>}
         {"\n"}
       </span>
     );
@@ -58,6 +39,8 @@ function paint(text: string) {
 }
 
 export default function Manifest() {
+  const { t } = useI18n();
+  const SOURCE = t.manifest.source;
   const ref = useRef<HTMLPreElement>(null);
   const [n, setN] = useState(0);
   const [started, setStarted] = useState(false);
@@ -77,7 +60,7 @@ export default function Manifest() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!started) return;
@@ -97,19 +80,16 @@ export default function Manifest() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [started]);
+  }, [started]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const done = n >= SOURCE.length;
   return (
     <div className="yml-wrap">
-      <pre className="yml" aria-hidden="true" ref={ref}>
+      <pre className="yml" aria-hidden="true" ref={ref} dir="ltr">
         {paint(SOURCE.slice(0, n))}
         {!done && <span className="yml-cursor" />}
       </pre>
-      <p className="sr-only">
-        Vidakai Studio, Bursa, Turkey. Languages: English, Arabic, Turkish. Studio design from 1 week, custom build from 3
-        weeks. Steps: brief, design, build, launch.
-      </p>
+      <p className="sr-only">{t.manifest.summary}</p>
     </div>
   );
 }

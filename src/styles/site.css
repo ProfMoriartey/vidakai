@@ -56,7 +56,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-right: 1.5rem;
+  margin-inline-end: 1.5rem;
   font-size: 0.875rem;
 }
 .hd-links {
@@ -73,11 +73,35 @@
   opacity: 1;
 }
 .hd-contact {
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+/* languages, right of Contact: "EN / TR", the current one at full strength */
+.hd-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.hd-lang li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.hd-lang li + li::before {
+  content: "/";
+  opacity: 0.35;
+}
+.hd-lang a {
+  opacity: 0.55;
+  transition: opacity 0.3s var(--ease-snap);
+}
+.hd-lang a:hover,
+.hd-lang a:focus-visible,
+.hd-lang-on {
+  opacity: 1;
 }
 .hd-menu-btn {
   display: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -103,6 +127,12 @@
   .hd-menu-btn {
     display: inline-flex;
     align-items: center;
+    margin-inline-start: 0;
+  }
+  /* on phones the languages stay in the bar, just before Menu */
+  .hd-lang {
+    margin-inline-start: auto;
+    min-height: 2.75rem;
   }
   .site-header-row {
     padding-block: 0.25rem;
@@ -128,7 +158,7 @@
 .phone-menu ul button {
   display: block;
   padding-block: 0.4rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display, var(--font-serif));
   font-size: 2.75rem;
   line-height: 1;
   text-transform: uppercase;

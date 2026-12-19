@@ -1,4 +1,5 @@
 import { RiseLines } from "~/components/motion/Rise";
+import type { StatementLine } from "~/i18n/dictionaries";
 
 /**
  * A big statement in capitals; the small linking words sit in the gaps at a tenth of the
@@ -9,7 +10,7 @@ export default function Statement({
   label,
   className = "",
 }: {
-  lines: (string | { small: string })[][];
+  lines: StatementLine[];
   label: string;
   className?: string;
 }) {
