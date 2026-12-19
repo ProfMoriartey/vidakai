@@ -37,16 +37,16 @@ export const templates: {
   url: string;
   video?: boolean;
 }[] = [
-  { id: "template-01", title: "Optician", summary: "Eye exams, frame collections and a lens workshop", url: "https://vidakai-template-01.vercel.app", video: true },
-  { id: "template-02", title: "Skincare", summary: "A product range with a page for every formula", url: "https://vidakai-template-02.vercel.app", video: true },
-  { id: "template-03", title: "Florist", summary: "A board of cards visitors can rearrange", url: "https://vidakai-template-03.vercel.app", video: true },
-  { id: "template-04", title: "Architecture", summary: "A studio site that builds itself as you watch", url: "https://vidakai-template-04.vercel.app", video: true },
-  { id: "template-05", title: "Logistics", summary: "A container’s journey told by scrolling", url: "https://vidakai-template-05.vercel.app", video: true },
-  { id: "template-06", title: "Clinic", summary: "Services, doctors and appointment requests", url: "https://vidakai-template-06.vercel.app", video: true },
-  { id: "template-07", title: "Software studio", summary: "Services, projects and a clickable diagram", url: "https://vidakai-template-07.vercel.app", video: true },
-  { id: "template-08", title: "Web studio", summary: "Work, process and contact as a drawing set", url: "https://vidakai-template-08.vercel.app", video: true },
-  { id: "template-09", title: "Bakery", summary: "Today’s bakes, a page for each and ordering", url: "https://vidakai-template-09.vercel.app", video: true },
-  { id: "template-10", title: "Curtains", summary: "Fabrics you can hang and draw at a window", url: "https://vidakai-template-10.vercel.app" },
+  { id: "template-01", title: "Optician", summary: "Eye exams, frame collections and a lens workshop", url: "https://vidakai-design-01.vercel.app", video: true },
+  { id: "template-02", title: "Skincare", summary: "A product range with a page for every formula", url: "https://vidakai-design-02.vercel.app", video: true },
+  { id: "template-03", title: "Florist", summary: "A board of cards visitors can rearrange", url: "https://vidakai-design-03.vercel.app", video: true },
+  { id: "template-04", title: "Architecture", summary: "A studio site that builds itself as you watch", url: "https://vidakai-design-04.vercel.app", video: true },
+  { id: "template-05", title: "Logistics", summary: "A container’s journey told by scrolling", url: "https://vidakai-design-05.vercel.app", video: true },
+  { id: "template-06", title: "Clinic", summary: "Services, doctors and appointment requests", url: "https://vidakai-design-06.vercel.app", video: true },
+  { id: "template-07", title: "Software studio", summary: "Services, projects and a clickable diagram", url: "https://vidakai-design-07.vercel.app", video: true },
+  { id: "template-08", title: "Web studio", summary: "Work, process and contact as a drawing set", url: "https://vidakai-design-08.vercel.app", video: true },
+  { id: "template-09", title: "Bakery", summary: "Today’s bakes, a page for each and ordering", url: "https://vidakai-design-09.vercel.app", video: true },
+  { id: "template-10", title: "Curtains", summary: "Fabrics you can hang and draw at a window", url: "https://vidakai-design-10.vercel.app" },
 ];
 
 export const steps = [
