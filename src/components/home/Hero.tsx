@@ -9,8 +9,9 @@ import { steps } from "~/data/site";
 import { decode, flicker, isDesktop, pixelDissolve, reducedMotion } from "~/lib/motion";
 
 const INTERVAL = 6500;
-// The first Hastory screenshot shows a person's name, so it never leads a slide.
-const slides = projects.filter((p) => p.id !== "hastory" && p.desktopImages[0]);
+// The four client sites, in this order.
+const HERO = ["winbrella", "menupedia", "hangflow", "tuzemen"];
+const slides = HERO.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p);
 
 // Where the labels sit on the 1440×800 composition (percent of the hero box),
 // and which side their description plate opens to.

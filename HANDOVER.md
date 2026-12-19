@@ -11,7 +11,7 @@ Direction: warm grey and rust, huge serif capitals next to tiny mono labels, the
 ## Home page, top to bottom
 
 1. **Intro** (first visit of a session only): ink screen, four dots arrive, the name types itself, then the ink dissolves in pixel grain.
-2. **Hero:** project clips (or screenshots, for projects without `video: true` in `src/data/projects.ts`) under a dark wash, changing every 6.5s in a diagonal pixel wave (phone screenshots on phones). The four process steps sit around the title as labels; hovering one opens a plate with its duration and description. A "Now showing" card counts down to the next slide and links to that project; hovering it pauses the countdown.
+2. **Hero:** the four client sites (Winbrella, Menupedia, Hangflow, Tüzemen) as clips (or screenshots, for projects without `video: true` in `src/data/projects.ts`) under a dark wash, changing every 6.5s in a diagonal pixel wave (phone screenshots on phones). The four process steps sit around the title as labels; hovering one opens a plate with its duration and description. A "Now showing" card counts down to the next slide and links to that project; hovering it pauses the countdown.
 3. **Projects list:** the intro line and every project (name, highlight, sector). The row under the pointer lights up and the others step back.
 4. **About:** a statement and three short paragraphs.
 5. **Process:** `studio.yml` types itself out; a 3D sphere of four rings (one per step) that leans towards the cursor and can be dragged; the steps in words.
