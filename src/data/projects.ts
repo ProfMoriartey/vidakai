@@ -91,16 +91,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "PostgreSQL", "Tailwind CSS", "Drizzle ORM", "TypeScript"],
     featured: false,
     link: "https://www.tuzemengroup.com/en",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6IsWhBfdtZghsSzjUqFN95mVfWxr4J0Cyo8ic",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6L01EIOHTpQsWwvaSBXVxiIHjChtYbKc7ODlP",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6nAYTUQV6szxVLyhoRcTJr1SNUbPH7Kjp5B40",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp67AruEHFo8Fmc0PYWVtegwBa31LoivzqfAM4C",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6h0pSndW1V6h0mfOs9wBgnatvoeHTuc8MGdyN",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6LndylSHTpQsWwvaSBXVxiIHjChtYbKc7ODlP",
-    ],
+    video: true,
+    desktopImages: ["/work/tuzemen/desktop-1.jpg"],
+    mobileImages: ["/work/tuzemen/phone-1.jpg"],
   },
   {
     id: "hayat-goz",
