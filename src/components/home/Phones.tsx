@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { projects } from "~/data/projects";
+import { clip, projects } from "~/data/projects";
+import LoopVideo from "~/components/motion/LoopVideo";
 import { reducedMotion } from "~/lib/motion";
 import { Rise } from "~/components/motion/Rise";
 
@@ -100,7 +101,16 @@ export default function Phones() {
         >
           <span className="ph-frame">
             <span className="ph-pic">
-              <Image src={p!.mobileImages[0]!} alt={`${p!.title} on a phone`} fill sizes="(min-width: 1024px) 24vw, 50vw" />
+              {p!.video ? (
+                <LoopVideo src={clip(p!, "phone")} />
+              ) : (
+                <Image
+                  src={p!.mobileImages[0]!}
+                  alt={`${p!.title} on a phone`}
+                  fill
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                />
+              )}
             </span>
           </span>
           <Rise as="span" className="ph-title" delay={i * 80}>

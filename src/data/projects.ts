@@ -16,7 +16,15 @@ export interface Project {
   link: string;
   desktopImages: string[];
   mobileImages: string[];
+  /**
+   * Its preview clips are in public/work/<id>/ as <id>-desktop and <id>-phone (.webm, .mp4
+   * and a .jpg poster); they replace the first screenshots on cards. See docs/project-video-prompt.md.
+   */
+  video?: boolean;
 }
+
+/** Path of a project's clip without the extension. */
+export const clip = (p: Project, size: "desktop" | "phone") => `/work/${p.id}/${p.id}-${size}`;
 
 export const projects: Project[] = [
   {
@@ -32,12 +40,15 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "Clerk", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
     featured: true,
     link: "https://winbrellafabrics.com",
+    video: true,
     desktopImages: [
+      "/work/winbrella/desktop-1.jpg",
       "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6hhk8LZW1V6h0mfOs9wBgnatvoeHTuc8MGdyN",
       "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6UnbkJrX9jbJyWH8qsh1QKl26fOVYFM3kECZz",
       "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6C4e2FDjkHF5M2NqOBtmQUhdGyp7LbTwfDPiA",
     ],
     mobileImages: [
+      "/work/winbrella/phone-1.jpg",
       "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6cG2EwDLUCAzFEP0x382uHjsgptkOlSRZfQ95",
       "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6ZCZFJ8GH6blSrFBjX0I74KRY21NCuEwGynkm",
       "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6WLbplmDUpbZgFx2eQzit65h7vUE8XMGnV3PL",

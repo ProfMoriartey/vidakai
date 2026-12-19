@@ -13,7 +13,30 @@ export default function PixelImage({
   delay = 0,
   duration = 850,
   ...img
-}: ImageProps & { frameClassName?: string; delay?: number; duration?: number }) {
+}: ImageProps & {
+  frameClassName?: string;
+  delay?: number;
+  duration?: number;
+}) {
+  return (
+    <PixelFrame className={frameClassName} delay={delay} duration={duration}>
+      <Image {...img} alt={img.alt} />
+    </PixelFrame>
+  );
+}
+
+/** The same grain reveal around anything, such as a video. */
+export function PixelFrame({
+  className = "",
+  delay = 0,
+  duration = 850,
+  children,
+}: {
+  className?: string;
+  delay?: number;
+  duration?: number;
+  children: React.ReactNode;
+}) {
   const frame = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,8 +65,8 @@ export default function PixelImage({
   }, [delay, duration]);
 
   return (
-    <div ref={frame} className={`relative overflow-hidden ${frameClassName}`}>
-      <Image {...img} alt={img.alt} />
+    <div ref={frame} className={`relative overflow-hidden ${className}`}>
+      {children}
     </div>
   );
 }
