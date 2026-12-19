@@ -121,7 +121,7 @@
 /* The small words set inside a big statement */
 @utility tiny {
   font-family: var(--font-display, var(--font-serif));
-  font-size: 0.75rem;
+  font-size: 1.125rem;
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
@@ -129,7 +129,7 @@
   display: inline-block;
   padding-inline: 0.75rem;
   @media (max-width: 1023px) {
-    font-size: 0.875rem;
+    font-size: 1rem;
     padding-inline: 0.4rem;
   }
 }
@@ -293,6 +293,16 @@ html[lang="ar"] {
 }
 html[lang="ar"] .display:lang(ar) {
   line-height: 1.3;
+}
+/* Arabic letters sit lower than Latin capitals, so the small statement words need more size to read,
+   and they use the text serif (Naskh), which holds up at this size better than the display face */
+html[lang="ar"] .tiny:lang(ar) {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  @media (max-width: 1023px) {
+    font-size: 1.25rem;
+  }
 }
 html[lang="ar"] .mono:lang(ar) {
   line-height: 1.5;
