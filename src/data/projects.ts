@@ -57,16 +57,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "PostgreSQL", "TypeScript", "Drizzle ORM", "Tailwind CSS", "Clerk"],
     featured: true,
     link: "https://menu-pedia.com",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6arEBhkOT8EJpl2U7DryNeo4S65AQ1KHFYfgt",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6LLVJP4HTpQsWwvaSBXVxiIHjChtYbKc7ODlP",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6yyUac6itp9XzaeP71OfEL2qj4B0RNbkQJIGF",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6wTl5NE0NEUSiHrD6tfKc0ZGxhykzjnbQJRuP",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6boRCDyv54Oe53XDuH1kr9RosdqA8vUGTfPFm",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6h0p99UW1V6h0mfOs9wBgnatvoeHTuc8MGdyN",
-    ],
+    video: true,
+    desktopImages: ["/work/menupedia/desktop-1.jpg"],
+    mobileImages: ["/work/menupedia/phone-1.jpg"],
   },
   {
     id: "hangflow",

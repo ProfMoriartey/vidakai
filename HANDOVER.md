@@ -49,7 +49,7 @@ The contact form now opens as a side card from the header's Contact button, the 
 2. **Hastory screenshot:** its first desktop screenshot shows the owner's name, and it is now the card picture on `/work`. It's kept out of the hero on purpose. Replace or blur it, or reorder that project's images.
 3. **Footer facts:** "Bursa, Turkey" and "English, Arabic, Turkish" come from the About text. Change them in `src/components/site/SiteFooter.tsx` if they move.
 4. **Colours:** ground, ink and petrol were chosen for Vidakai (not taken from the reference site). They're the first four tokens in `src/styles/globals.css`; changing them recolours the whole site.
-5. **Project clips:** a project with `video: true` plays its clips from `public/work/<id>/` in the hero, its work card, the cursor preview and the phone row; the others still show screenshots. Record the rest with `docs/project-video-prompt.md`. Winbrella and Hangflow have clips so far.
+5. **Project clips:** a project with `video: true` plays its clips from `public/work/<id>/` in the hero, its work card, the cursor preview and the phone row; the others still show screenshots. Record the rest with `docs/project-video-prompt.md`. Winbrella, Hangflow and Menupedia have clips so far.
 
 ## Before launch (unchanged)
 
