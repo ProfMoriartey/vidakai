@@ -79,7 +79,9 @@ export default function TemplateReel() {
           {tr.reel.heading}
         </Rise>
         <p className="mono reel-num">
-          D-{num(t.id)} <span className="reel-of">/ {String(templates.length).padStart(2, "0")}</span>
+          <span dir="ltr">
+            D-{num(t.id)} <span className="reel-of">/ {String(templates.length).padStart(2, "0")}</span>
+          </span>
         </p>
         <p key={t.id} className="display reel-title">
           {name(t.id)}
@@ -109,7 +111,7 @@ export default function TemplateReel() {
             <i />
             <i />
             <i />
-            <span className="mono reel-url" lang="en">{url}</span>
+            <span className="mono reel-url" lang="en" dir="ltr">{url}</span>
           </span>
           <video
             key={`${t.id}-desktop`}
@@ -163,7 +165,7 @@ export default function TemplateReel() {
                 }}
                 data-no-scramble
               >
-                <span className="mono">D-{num(x.id)}</span>
+                <span className="mono" dir="ltr">D-{num(x.id)}</span>
                 <span className="reel-pick-name">{name(x.id)}</span>
                 {i < 0 && <span className="mono reel-soon">{tr.reel.soon}</span>}
                 {on && <span ref={bar} className="reel-bar" aria-hidden="true" />}

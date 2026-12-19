@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LoopVideo from "~/components/motion/LoopVideo";
 import { clip } from "~/data/projects";
+import { localeInfo } from "~/i18n/config";
 import { useI18n } from "~/i18n/context";
 import { decode, flicker, isDesktop, pixelDissolve, reducedMotion } from "~/lib/motion";
 
@@ -185,11 +186,14 @@ export default function Hero() {
       <ul className="hero-labels" aria-label={t.hero.labels}>
         {steps.map((s, i) => {
           const pos = LABELS[i]!;
+          // Right to left, the composition is mirrored: the same distance from the right edge, plates opening the other way.
+          const rtl = localeInfo[locale].dir === "rtl";
+          const side = rtl ? (pos.side === "right" ? "left" : "right") : pos.side;
           return (
             <li
               key={s.title}
-              className={`hl ${open === i ? "is-open" : ""} hl-${pos.side}`}
-              style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+              className={`hl ${open === i ? "is-open" : ""} hl-${side}`}
+              style={rtl ? { right: `${pos.x}%`, top: `${pos.y}%` } : { left: `${pos.x}%`, top: `${pos.y}%` }}
               onMouseEnter={() => {
                 setOpen(i);
                 const l = labelEls.current[i];

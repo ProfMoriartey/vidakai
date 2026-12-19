@@ -152,11 +152,19 @@ export function drawCover(ctx: CanvasRenderingContext2D, src: CanvasImageSource,
 // ---------------------------------------------------------------- letters
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
-const KEEP = /[^A-Za-z0-9À-ɏ]/;
+const ARABIC_GLYPHS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+const ARABIC = /[\u0621-\u064A]/;
+// Characters that never change: spaces, punctuation and anything that isn't a Latin or Arabic letter or digit.
+const KEEP = /[^A-Za-z0-9À-ɏ\u0621-\u064A]/;
+/** A random stand-in from the same script, so Arabic flickers through Arabic letters. */
+const glyph = (ch: string) => {
+  const set = ARABIC.test(ch) ? ARABIC_GLYPHS : GLYPHS;
+  return set[Math.floor(Math.random() * set.length)]!;
+};
 
 /**
  * Shuffle a link's letters among themselves (same letters, same width), then let them
- * settle left to right on the real word. About a quarter of a second.
+ * settle in reading order on the real word. About a quarter of a second.
  */
 export function scramble(el: HTMLElement, duration = 260) {
   const node = el as HTMLElement & { __scr?: boolean };
@@ -203,7 +211,7 @@ export function scramble(el: HTMLElement, duration = 260) {
 }
 
 /**
- * Type a word out left to right; the last few letters flicker through random glyphs
+ * Type a word out in reading order; the last few letters flicker through random glyphs
  * until the cursor has moved past them.
  */
 export function decode(el: HTMLElement, text: string, duration = 700, delay = 0): Promise<void> {
@@ -229,7 +237,7 @@ export function decode(el: HTMLElement, text: string, duration = 700, delay = 0)
       let out = "";
       for (let i = 0; i < Math.min(text.length, pos); i++) {
         const ch = text[i]!;
-        out += i >= pos - TAIL && !KEEP.test(ch) ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : ch;
+        out += i >= pos - TAIL && !KEEP.test(ch) ? glyph(ch) : ch;
       }
       el.textContent = out;
       requestAnimationFrame(tick);
@@ -257,7 +265,7 @@ export function flicker(el: HTMLElement, duration = 420) {
       last = now;
       el.textContent = text
         .split("")
-        .map((c, i) => (hit.has(i) && Math.random() > k ? GLYPHS[Math.floor(Math.random() * GLYPHS.length)] : c))
+        .map((c, i) => (hit.has(i) && Math.random() > k ? glyph(c) : c))
         .join("");
     }
     requestAnimationFrame(tick);

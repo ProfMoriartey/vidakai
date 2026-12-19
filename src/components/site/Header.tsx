@@ -144,7 +144,7 @@ export default function Header() {
             </button>
           </li>
         </ul>
-        <p className="mono" lang="en">{site.email}</p>
+        <p className="mono" lang="en" dir="ltr">{site.email}</p>
       </div>
     </header>
   );

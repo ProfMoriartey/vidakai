@@ -36,18 +36,24 @@ The contact form now opens as a side card from the header's Contact button, the 
 - **Data:** each project has a new `highlight` field (a few words for the home page list).
 - **Brand rule:** in `PRODUCT.md`, the "dark only" rule is replaced by the new look.
 
-## Languages (English and Turkish)
+## Languages (English, Turkish, Arabic)
 
-- **Addresses:** English stays at the root (`/`, `/work`, `/work/winbrella`); Turkish is under `/tr` (`/tr`, `/tr/work`, …). `/en/…` redirects to the address without the prefix. `src/middleware.ts` does this; the pages themselves live in `src/app/[locale]/`.
-- **Switcher:** "EN / TR" at the top right, after Contact (on phones, before Menu). It opens the same page in the other language.
-- **Where the words are:** every interface string is in `src/i18n/dictionaries/en.ts` and `tr.ts`. Project text in English stays in `src/data/projects.ts`; the Turkish version of each project is under `projects` in `tr.ts`. A missing Turkish string fails the build, so nothing shows up half-translated.
-- **New project:** write it in `projects.ts` as before, then add its Turkish `sector`, `summary`, `highlight` and `content` under its id in `tr.ts`. Until then it shows in English on the Turkish site.
+- **Addresses:** English stays at the root (`/`, `/work`, `/work/winbrella`); Turkish is under `/tr` and Arabic under `/ar`. `/en/…` redirects to the address without the prefix. `src/middleware.ts` does this; the pages themselves live in `src/app/[locale]/`.
+- **Switcher:** "EN / TR / عربي" at the top right, after Contact (on phones, before Menu). It opens the same page in the other language.
+- **Where the words are:** every interface string is in `src/i18n/dictionaries/en.ts`, `tr.ts` and `ar.ts`. Project text in English stays in `src/data/projects.ts`; the translations of each project are under `projects` in `tr.ts` and `ar.ts`. A missing string fails the build, so nothing shows up half-translated.
+- **New project:** write it in `projects.ts` as before, then add its `sector`, `summary`, `highlight` and `content` under its id in `tr.ts` and `ar.ts`. Until then it shows in English on those sites.
 - **Big statements** (About, Offer): each line alternates big text and `{ small: "…" }` words. Two big pieces in a row run together without a space, so merge them into one string.
-- **Capitals:** pages in Turkish capitalise the Turkish way (i → İ). English names (project titles, tech tags, URLs, the email address) are marked `lang="en"` so they stay WINBRELLA, not WİNBRELLA.
+- **Capitals:** Turkish pages capitalise the Turkish way (i → İ). English names (project titles, tech tags, URLs, the email address) are marked `lang="en"` so they stay WINBRELLA, not WİNBRELLA.
 - **Contact form:** the server sends back message codes and the form shows them in the visitor's language. The email you receive says which site language the message came from.
-- **SEO:** each page has a canonical address and hreflang links to its other version. The sitemap lists both languages, and the share image is drawn in each language.
+- **SEO:** each page has a canonical address and hreflang links to its other versions. The sitemap lists every language, and the share image is drawn in English and Turkish (Arabic pages use the English card, because the image renderer can't join Arabic letters).
 
-**Adding Arabic later:** add `"ar"` to `src/i18n/config.ts` with `dir: "rtl"`, write `src/i18n/dictionaries/ar.ts` (TypeScript lists every missing key) and register it in `dictionaries/index.ts`. `<html dir>` follows the config. Still to do for Arabic: an Arabic font (Instrument Serif and Geist have no Arabic letters), and turning the remaining left/right CSS (about 20 rules, mostly in `home.css` and the hero label positions) into start/end. The header's rules are already start/end.
+### Arabic specifics
+
+- **Direction:** `<html dir="rtl">` comes from `src/i18n/config.ts`. Layout rules use start/end (`margin-inline-start`, `inset-inline-end`, …), so the page mirrors itself. A few rules stay left/right on purpose because JavaScript positions those elements from cursor coordinates (the work-card cursor preview, the phone plate, the sphere labels). The hero mirrors its step labels in `Hero.tsx`.
+- **Fonts (Arabic pages only):** Ruwudu for big headings, Noto Naskh Arabic for smaller serif text, IBM Plex Sans Arabic for text and labels. Each stack starts with the Latin font, so Latin names keep their design. English and Turkish pages load none of them. Arabic has no capitals, so letter-spacing is off for Arabic and its headings get more line height (end of `src/styles/globals.css`).
+- **Stays left to right inside Arabic:** the `studio.yml` block (its Arabic phrases are isolated so each line keeps its order), URLs, the email address, the WhatsApp number, design numbers (D-01) and the copyright line.
+- **Letter shuffle:** Arabic letters shuffle and flicker through other Arabic letters.
+- **Wording:** Modern Standard Arabic for descriptions, with a light Iraqi touch in short, friendly lines (يلّا نبدي بموقعك، شنو يشمل، شوف المشروع، راح يجيك الرد، مو مضبوط). Digits are Western (1, 2, 3).
 
 ## Check before merging
 

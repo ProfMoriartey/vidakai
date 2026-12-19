@@ -1,7 +1,7 @@
 import "~/styles/globals.css";
 
 import { type Metadata, type Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Instrument_Serif, Noto_Naskh_Arabic, Ruwudu } from "next/font/google";
 import Header from "~/components/site/Header";
 import SiteFooter from "~/components/site/SiteFooter";
 import ContactPanel from "~/components/site/ContactPanel";
@@ -11,10 +11,19 @@ import { languageAlternates, localeInfo, locales, localePath } from "~/i18n/conf
 import { I18nProvider } from "~/i18n/context";
 import { getI18n } from "~/i18n/server";
 
-// latin-ext carries the Turkish letters (ğ, ş, İ). Arabic will need a font of its own: none of these three has it.
+// latin-ext carries the Turkish letters (ğ, ş, İ).
 const serif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-instrument", display: "swap" });
 const sans = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-geist-mono", display: "swap" });
+// Arabic: Ruwudu for big headings (an editorial display face, the Arabic partner of Instrument Serif),
+// Noto Naskh Arabic for smaller serif text, IBM Plex Sans Arabic for text and labels. Only Arabic pages get them (see fontClasses below);
+// in each stack the Latin font comes first, so names like Winbrella keep their Latin design.
+const arabicDisplay = Ruwudu({ subsets: ["arabic"], weight: ["400", "600"], variable: "--font-ruwudu", display: "swap", preload: false });
+const arabicSerif = Noto_Naskh_Arabic({ subsets: ["arabic"], weight: "400", variable: "--font-naskh", display: "swap", preload: false });
+const arabicText = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500"], variable: "--font-plex-arabic", display: "swap", preload: false });
+
+const fontClasses = (locale: string) =>
+  [serif.variable, sans.variable, mono.variable, ...(locale === "ar" ? [arabicDisplay.variable, arabicSerif.variable, arabicText.variable] : [])].join(" ");
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -57,7 +66,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
       lang={locale}
       dir={localeInfo[locale].dir}
       suppressHydrationWarning
-      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+      className={fontClasses(locale)}
     >
       <body>
         {/* Keyed by language: switching remounts everything, so text set by animations starts fresh. */}

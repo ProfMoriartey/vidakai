@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "~/data/site";
-import { locales } from "~/i18n/config";
+import { defaultLocale, localeInfo, locales } from "~/i18n/config";
+import { getDictionary } from "~/i18n/dictionaries";
 import { getI18n } from "~/i18n/server";
 
 export const size = { width: 1200, height: 630 };
@@ -15,7 +16,9 @@ export async function generateImageMetadata({ params }: Props) {
 }
 
 export default async function Image({ params }: Props) {
-  const { t } = await getI18n(params);
+  const { locale, t: own } = await getI18n(params);
+  // The image renderer can't join Arabic letters or run right to left, so those pages share the English card.
+  const t = localeInfo[locale].dir === "rtl" ? getDictionary(defaultLocale) : own;
   return new ImageResponse(
     (
       <div

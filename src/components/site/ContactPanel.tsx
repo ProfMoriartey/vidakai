@@ -106,7 +106,7 @@ export default function ContactPanel() {
             <div>
               <dt className="mono">{t.contact.email}</dt>
               <dd>
-                <a href={`mailto:${site.email}`} lang="en">{site.email}</a>
+                <a href={`mailto:${site.email}`} lang="en" dir="ltr">{site.email}</a>
               </dd>
             </div>
           )}
@@ -114,7 +114,7 @@ export default function ContactPanel() {
             <div>
               <dt className="mono">WhatsApp</dt>
               <dd>
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" dir="ltr">
                   +{site.whatsapp}
                 </a>
               </dd>

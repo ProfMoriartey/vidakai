@@ -41,6 +41,7 @@ export default function ContactForm() {
             autoComplete={n}
             required
             maxLength={n === "name" ? 100 : 200}
+            dir={n === "email" ? "ltr" : "auto"}
             aria-invalid={!!err[n]}
             aria-describedby={err[n] ? `contact-${n}-error` : undefined}
           />
@@ -61,6 +62,7 @@ export default function ContactForm() {
           required
           rows={5}
           maxLength={5000}
+          dir="auto"
           aria-invalid={!!err.message}
           aria-describedby={err.message ? "contact-message-error" : undefined}
         />

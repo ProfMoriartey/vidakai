@@ -27,7 +27,7 @@ export default function Offer({ i18n: { t } }: { i18n: I18n }) {
             {templates.map((d, i) => (
               <li key={d.id} className="rule-draw">
                 <a className="offer-row offer-link" href={d.url} target="_blank" rel="noopener noreferrer">
-                  <span className="mono offer-num">D-{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mono offer-num" dir="ltr">D-{String(i + 1).padStart(2, "0")}</span>
                   <span className="offer-name">{t.templates[d.id]?.title}</span>
                   <span className="offer-desc">{t.templates[d.id]?.summary}</span>
                   <span className="mono offer-go">

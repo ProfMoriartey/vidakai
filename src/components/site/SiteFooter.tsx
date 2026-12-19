@@ -143,7 +143,9 @@ export default function SiteFooter() {
             </ul>
           </div>
           <p className="sf-copy mono" lang="en">
-            ©{year} {site.name}
+            <bdi dir="ltr">
+              ©{year} {site.name}
+            </bdi>
           </p>
         </div>
       </div>

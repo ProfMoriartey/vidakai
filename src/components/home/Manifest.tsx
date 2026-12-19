@@ -7,6 +7,12 @@ import { reducedMotion } from "~/lib/motion";
 // The studio, written as a config file (manifest.source in the dictionaries). It types itself out
 // like a terminal once, when it comes into view. Comments (#) and keys are tinted; everything else is plain.
 
+// Arabic phrases (with the digits and spaces inside them) are isolated, so in the left-to-right
+// code each one reads right to left in its place instead of reordering the whole line.
+const ARABIC_RUN = /([\u0600-\u06FF](?:[\u0600-\u06FF\s0-9–]*[\u0600-\u06FF0-9])?)/;
+const iso = (text: string) =>
+  text.split(ARABIC_RUN).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
+
 function paint(text: string) {
   return text.split("\n").map((line, i) => {
     const hash = line.indexOf("#");
@@ -20,12 +26,12 @@ function paint(text: string) {
             {m[1]}
             <span className="yml-key">{m[2]}</span>
             {m[3]}
-            {m[4]}
+            {iso(m[4]!)}
           </>
         ) : (
-          code
+          iso(code)
         )}
-        {note && <span className="yml-note">{note}</span>}
+        {note && <span className="yml-note">{iso(note)}</span>}
         {"\n"}
       </span>
     );
@@ -79,7 +85,7 @@ export default function Manifest() {
   const done = n >= SOURCE.length;
   return (
     <div className="yml-wrap">
-      <pre className="yml" aria-hidden="true" ref={ref}>
+      <pre className="yml" aria-hidden="true" ref={ref} dir="ltr">
         {paint(SOURCE.slice(0, n))}
         {!done && <span className="yml-cursor" />}
       </pre>

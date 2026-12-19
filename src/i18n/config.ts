@@ -1,14 +1,15 @@
 // The site's languages. English lives at the root (/work), every other language under its
-// own prefix (/tr/work). To add one (e.g. Arabic): add it here with its direction, add its
+// own prefix (/tr/work, /ar/work). To add one: add it here with its direction, add its
 // dictionary in ./dictionaries and register it in ./dictionaries/index.ts.
 
-export const locales = ["en", "tr"] as const;
+export const locales = ["en", "tr", "ar"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
 export const localeInfo: Record<Locale, { short: string; name: string; dir: "ltr" | "rtl"; og: string }> = {
   en: { short: "EN", name: "English", dir: "ltr", og: "en_US" },
   tr: { short: "TR", name: "Türkçe", dir: "ltr", og: "tr_TR" },
+  ar: { short: "عربي", name: "العربية", dir: "rtl", og: "ar_AR" },
 };
 
 export const isLocale = (v: string | undefined): v is Locale => !!v && (locales as readonly string[]).includes(v);
