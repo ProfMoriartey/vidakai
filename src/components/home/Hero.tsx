@@ -3,13 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { projects } from "~/data/projects";
+import LoopVideo from "~/components/motion/LoopVideo";
+import { clip, projects } from "~/data/projects";
 import { steps } from "~/data/site";
 import { decode, flicker, isDesktop, pixelDissolve, reducedMotion } from "~/lib/motion";
 
 const INTERVAL = 6500;
-// The first Hastory screenshot shows a person's name, so it never leads a slide.
-const slides = projects.filter((p) => p.id !== "hastory" && p.desktopImages[0]);
+// The client sites, in this order.
+const HERO = ["winbrella", "menupedia", "hangflow", "tuzemen", "detour"];
+const slides = HERO.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p);
 
 // Where the labels sit on the 1440×800 composition (percent of the hero box),
 // and which side their description plate opens to.
@@ -19,6 +21,10 @@ const LABELS = [
   { x: 63, y: 21, side: "right" },
   { x: 80, y: 58, side: "left" },
 ] as const;
+
+type Media = HTMLImageElement | HTMLVideoElement;
+const painted = (m: Media | null | undefined) =>
+  m instanceof HTMLVideoElement ? m.readyState >= 2 : !!m?.complete && m.naturalWidth > 0;
 
 function whenIntroReveals(fn: () => void) {
   if (document.documentElement.classList.contains("intro-running")) {
@@ -34,8 +40,8 @@ export default function Hero() {
   const [entered, setEntered] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const imgs = useRef<(HTMLImageElement | null)[]>([]);
-  const phoneImgs = useRef<(HTMLImageElement | null)[]>([]);
+  const imgs = useRef<(Media | null)[]>([]);
+  const phoneImgs = useRef<(Media | null)[]>([]);
   const labelEls = useRef<(HTMLSpanElement | null)[]>([]);
   const bar = useRef<HTMLSpanElement>(null);
   const held = useRef(false);
@@ -57,11 +63,16 @@ export default function Hero() {
     const from = (isDesktop() ? imgs : phoneImgs).current[current];
     if (busy.current || !host) return;
     const to = (current + 1) % slides.length;
-    if (from?.complete && from.naturalWidth > 0 && !reducedMotion()) {
+    if (from && painted(from) && !reducedMotion()) {
       busy.current = true;
       // The leaving slide is copied onto a canvas over the stage, then taken away in a
       // diagonal front of 3px cells while the next slide is already underneath.
-      void pixelDissolve(host, { source: from, mode: "diagonal", duration: 1100, wash: 0.55 }).then(() => (busy.current = false));
+      void pixelDissolve(host, {
+        source: from,
+        mode: "diagonal",
+        duration: 1100,
+        wash: 0.55,
+      }).then(() => (busy.current = false));
     }
     setCurrent(to);
   }, [current]);
@@ -108,29 +119,51 @@ export default function Hero() {
   return (
     <section id="hero" className={`hero ${entered ? "is-in" : ""}`} aria-labelledby="hero-title">
       <div ref={stage} className="hero-stage" aria-hidden="true">
-        {slides.map((s, i) => (
-          <Image
-            key={s.id}
-            ref={(n) => void (imgs.current[i] = n)}
-            src={s.desktopImages[0]!}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 100vw, 1px"
-            priority={i === 0}
-            className={`hero-slide hero-slide-d ${i === current ? "is-on" : ""}`}
-          />
-        ))}
-        {slides.map((s, i) => (
-          <Image
-            key={`${s.id}-m`}
-            ref={(n) => void (phoneImgs.current[i] = n)}
-            src={s.mobileImages[0] ?? s.desktopImages[0]!}
-            alt=""
-            fill
-            sizes="(max-width: 1023px) 100vw, 1px"
-            className={`hero-slide hero-slide-m ${i === current ? "is-on" : ""}`}
-          />
-        ))}
+        {slides.map((s, i) =>
+          s.video ? (
+            <LoopVideo
+              key={s.id}
+              ref={(n) => void (imgs.current[i] = n)}
+              src={clip(s, "desktop")}
+              active={i === current}
+              restart
+              className={`hero-slide hero-slide-d ${i === current ? "is-on" : ""}`}
+            />
+          ) : (
+            <Image
+              key={s.id}
+              ref={(n) => void (imgs.current[i] = n)}
+              src={s.desktopImages[0]!}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 100vw, 1px"
+              priority={i === 0}
+              className={`hero-slide hero-slide-d ${i === current ? "is-on" : ""}`}
+            />
+          ),
+        )}
+        {slides.map((s, i) =>
+          s.video ? (
+            <LoopVideo
+              key={`${s.id}-m`}
+              ref={(n) => void (phoneImgs.current[i] = n)}
+              src={clip(s, "phone")}
+              active={i === current}
+              restart
+              className={`hero-slide hero-slide-m ${i === current ? "is-on" : ""}`}
+            />
+          ) : (
+            <Image
+              key={`${s.id}-m`}
+              ref={(n) => void (phoneImgs.current[i] = n)}
+              src={s.mobileImages[0] ?? s.desktopImages[0]!}
+              alt=""
+              fill
+              sizes="(max-width: 1023px) 100vw, 1px"
+              className={`hero-slide hero-slide-m ${i === current ? "is-on" : ""}`}
+            />
+          ),
+        )}
         <span className="hero-wash" />
       </div>
 
@@ -162,7 +195,13 @@ export default function Hero() {
               }}
               onMouseLeave={() => setOpen(null)}
             >
-              <a href="#process" className="hl-link" onFocus={() => setOpen(i)} onBlur={() => setOpen(null)} data-no-scramble>
+              <a
+                href="#process"
+                className="hl-link"
+                onFocus={() => setOpen(i)}
+                onBlur={() => setOpen(null)}
+                data-no-scramble
+              >
                 <span className="hl-dot" />
                 <span className="mono hl-num">0{i + 1}</span>
                 <span ref={(n) => void (labelEls.current[i] = n)} className="mono hl-text">
@@ -198,7 +237,13 @@ export default function Hero() {
         </div>
         <Link href={`/work/${p.id}`} className="hc-body" data-no-scramble>
           <span className="hc-thumb">
-            {p.mobileImages[0] && <Image key={p.id} src={p.mobileImages[0]} alt="" width={160} height={340} className="hc-img" />}
+            {p.video ? (
+              <LoopVideo key={p.id} src={clip(p, "phone")} restart className="hc-img" />
+            ) : (
+              p.mobileImages[0] && (
+                <Image key={p.id} src={p.mobileImages[0]} alt="" width={160} height={340} className="hc-img" />
+              )
+            )}
           </span>
           <span className="hc-text">
             <span className="hc-title">{p.title}</span>

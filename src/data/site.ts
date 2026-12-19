@@ -27,24 +27,26 @@ export const navLinks = [
   { label: "About", href: "/#about" },
 ] as const;
 
-export type TemplateLayout = "menu" | "booking" | "catalogue" | "showcase";
-
+// The studio designs, shown as live demos. Each one is a separate repository (template-01 … template-10) deployed on Vercel.
+// `video: true` means its preview clips are in public/templates/<id>/ as
+// <id>-phone and <id>-desktop (.webm, .mp4 and a .jpg poster). See docs/template-video-prompt.md.
 export const templates: {
   id: string;
   title: string;
   summary: string;
-  layout: TemplateLayout;
+  url: string;
+  video?: boolean;
 }[] = [
-  { id: "fine-dining", title: "Fine dining", summary: "Menu, reservations and the room", layout: "menu" },
-  { id: "cafe", title: "Cafe", summary: "Today’s menu, opening hours and directions", layout: "menu" },
-  { id: "coffee-shop", title: "Coffee shop", summary: "Drinks, beans and a map to the counter", layout: "showcase" },
-  { id: "local-restaurant", title: "Local restaurant", summary: "Full menu with prices and a call button", layout: "menu" },
-  { id: "clinic", title: "Clinic", summary: "Services, doctors and appointment requests", layout: "booking" },
-  { id: "fabrics", title: "Fabrics company", summary: "Collections, swatches and trade enquiries", layout: "catalogue" },
-  { id: "automotive", title: "Automotive", summary: "Stock, services and a booking form", layout: "catalogue" },
-  { id: "digital-company", title: "Digital company", summary: "Services, case studies and contact", layout: "showcase" },
-  { id: "school", title: "School", summary: "Programmes, admissions and news", layout: "booking" },
-  { id: "organisation", title: "Organisation", summary: "Events, team and a way to join", layout: "showcase" },
+  { id: "template-01", title: "Optician", summary: "Eye exams, frame collections and a lens workshop", url: "https://vidakai-design-01.vercel.app", video: true },
+  { id: "template-02", title: "Skincare", summary: "A product range with a page for every formula", url: "https://vidakai-design-02.vercel.app", video: true },
+  { id: "template-03", title: "Florist", summary: "A board of cards visitors can rearrange", url: "https://vidakai-design-03.vercel.app", video: true },
+  { id: "template-04", title: "Architecture", summary: "A studio site that builds itself as you watch", url: "https://vidakai-design-04.vercel.app", video: true },
+  { id: "template-05", title: "Logistics", summary: "A container’s journey told by scrolling", url: "https://vidakai-design-05.vercel.app", video: true },
+  { id: "template-06", title: "Clinic", summary: "Services, doctors and appointment requests", url: "https://vidakai-design-06.vercel.app", video: true },
+  { id: "template-07", title: "Software studio", summary: "Services, projects and a clickable diagram", url: "https://vidakai-design-07.vercel.app", video: true },
+  { id: "template-08", title: "Web studio", summary: "Work, process and contact as a drawing set", url: "https://vidakai-design-08.vercel.app", video: true },
+  { id: "template-09", title: "Bakery", summary: "Today’s bakes, a page for each and ordering", url: "https://vidakai-design-09.vercel.app", video: true },
+  { id: "template-10", title: "Curtains", summary: "Fabrics you can hang and draw at a window", url: "https://vidakai-design-10.vercel.app" },
 ];
 
 export const steps = [
@@ -56,7 +58,7 @@ export const steps = [
   {
     title: "Design",
     duration: "Days 2–3",
-    body: "The design starts from the template for your kind of business, or from a blank sheet for a custom build. You see the pages before they’re built.",
+    body: "The design starts from one of the studio designs for your kind of business, or from a blank sheet for a custom build. You see the pages before they’re built.",
   },
   {
     title: "Build",
@@ -83,6 +85,6 @@ export const included = [
 
 // No prices are shown anywhere on the site.
 export const timelines = [
-  { label: "Template site", value: "from 1 week" },
+  { label: "Studio design", value: "from 1 week" },
   { label: "Custom build", value: "from 3 weeks" },
 ] as const;

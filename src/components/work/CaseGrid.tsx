@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import type { Project } from "~/data/projects";
-import PixelImage from "~/components/motion/PixelImage";
+import { useEffect, useRef, useState } from "react";
+import { clip, type Project } from "~/data/projects";
+import LoopVideo from "~/components/motion/LoopVideo";
+import PixelImage, { PixelFrame } from "~/components/motion/PixelImage";
 import { Rise } from "~/components/motion/Rise";
 
 /**
@@ -23,6 +24,8 @@ export default function CaseGrid({
   headingLevel?: "h2" | "h3";
 }) {
   const grid = useRef<HTMLDivElement>(null);
+  // the phone clips that follow the cursor only play while it is over the grid
+  const [hover, setHover] = useState(false);
 
   useEffect(() => {
     const g = grid.current;
@@ -56,6 +59,7 @@ export default function CaseGrid({
         cx = mx;
         cy = my;
       }
+      if (now !== inside) setHover(now);
       inside = now;
       g.classList.toggle("is-hover", inside);
       if (!raf) raf = requestAnimationFrame(tick);
@@ -74,46 +78,59 @@ export default function CaseGrid({
 
   return (
     <div ref={grid} className={`wk-grid wk-${layout}`}>
-        {cases.map((p, i) => (
-          <article key={p.id} className={`wk-card wk-${i}`}>
-            <Link href={`/work/${p.id}`} className="wk-link" data-no-scramble aria-label={`${p.title}: ${p.summary}`}>
-              <div className="wk-media">
+      {cases.map((p, i) => (
+        <article key={p.id} className={`wk-card wk-${i}`}>
+          <Link href={`/work/${p.id}`} className="wk-link" data-no-scramble aria-label={`${p.title}: ${p.summary}`}>
+            <div className="wk-media">
+              {p.video ? (
+                <PixelFrame className="wk-frame" delay={(i % 3) * 140}>
+                  <LoopVideo src={clip(p, "desktop")} className="wk-img" />
+                </PixelFrame>
+              ) : (
                 <PixelImage
                   src={p.desktopImages[0]!}
                   alt=""
                   fill
-                  sizes={layout === "even" || i < 3 ? "(min-width: 1024px) 32vw, 100vw" : "(min-width: 1024px) 66vw, 100vw"}
+                  sizes={
+                    layout === "even" || i < 3 ? "(min-width: 1024px) 32vw, 100vw" : "(min-width: 1024px) 66vw, 100vw"
+                  }
                   className="wk-img"
                   frameClassName="wk-frame"
                   delay={(i % 3) * 140}
                 />
-                {p.mobileImages[0] && (
+              )}
+              {p.video ? (
+                <span className="wk-prev" aria-hidden="true">
+                  <LoopVideo src={clip(p, "phone")} active={hover} />
+                </span>
+              ) : (
+                p.mobileImages[0] && (
                   <span className="wk-prev" aria-hidden="true">
                     <Image src={p.mobileImages[0]} alt="" width={180} height={380} sizes="180px" />
                   </span>
-                )}
+                )
+              )}
+            </div>
+            <div className="wk-info">
+              <div>
+                <Rise as={headingLevel} className="wk-name" delay={(i % 3) * 140}>
+                  {p.title}
+                </Rise>
+                <Rise as="p" className="wk-meta" delay={(i % 3) * 140 + 60}>
+                  {p.sector}
+                </Rise>
               </div>
-              <div className="wk-info">
-                <div>
-                  <Rise as={headingLevel} className="wk-name" delay={(i % 3) * 140}>
-                    {p.title}
+              <ul className="wk-tags">
+                {p.tags.slice(0, 6).map((t, k) => (
+                  <Rise as="li" key={t} delay={(i % 3) * 140 + 80 + k * 40}>
+                    {t}
                   </Rise>
-                  <Rise as="p" className="wk-meta" delay={(i % 3) * 140 + 60}>
-                    {p.sector}
-                  </Rise>
-                </div>
-                <ul className="wk-tags">
-                  {p.tags.slice(0, 6).map((t, k) => (
-                    <Rise as="li" key={t} delay={(i % 3) * 140 + 80 + k * 40}>
-                      {t}
-                    </Rise>
-                  ))}
-                </ul>
-              </div>
-            </Link>
-          </article>
-        ))}
-      </div>
-
+                ))}
+              </ul>
+            </div>
+          </Link>
+        </article>
+      ))}
+    </div>
   );
 }

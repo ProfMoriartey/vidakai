@@ -3,11 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { projects } from "~/data/projects";
+import { clip, projects } from "~/data/projects";
+import LoopVideo from "~/components/motion/LoopVideo";
 import { reducedMotion } from "~/lib/motion";
 import { Rise } from "~/components/motion/Rise";
 
-const PICKS = ["menupedia", "hangflow", "tuzemen", "winbrella"];
+const PICKS = ["menupedia", "tuzemen", "hangflow", "winbrella"];
 const phones = PICKS.map((id) => projects.find((p) => p.id === id)).filter((p) => !!p && p.mobileImages[0]);
 // How much faster than the page each picture travels inside its frame
 const K = [0.1, 0.16, 0.08, 0.13];
@@ -100,7 +101,16 @@ export default function Phones() {
         >
           <span className="ph-frame">
             <span className="ph-pic">
-              <Image src={p!.mobileImages[0]!} alt={`${p!.title} on a phone`} fill sizes="(min-width: 1024px) 24vw, 50vw" />
+              {p!.video ? (
+                <LoopVideo src={clip(p!, "phone")} />
+              ) : (
+                <Image
+                  src={p!.mobileImages[0]!}
+                  alt={`${p!.title} on a phone`}
+                  fill
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                />
+              )}
             </span>
           </span>
           <Rise as="span" className="ph-title" delay={i * 80}>

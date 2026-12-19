@@ -16,9 +16,19 @@ export interface Project {
   link: string;
   desktopImages: string[];
   mobileImages: string[];
+  /**
+   * Its preview clips are in public/work/<id>/ as <id>-desktop and <id>-phone (.webm, .mp4
+   * and a .jpg poster); they replace the first screenshots on cards. See docs/project-video-prompt.md.
+   */
+  video?: boolean;
+  /** Kept here but left off the site: every list, the sitemap and its own page. */
+  hidden?: boolean;
 }
 
-export const projects: Project[] = [
+/** Path of a project's clip without the extension. */
+export const clip = (p: Project, size: "desktop" | "phone") => `/work/${p.id}/${p.id}-${size}`;
+
+const allProjects: Project[] = [
   {
     id: "winbrella",
     title: "Winbrella Fabrics",
@@ -32,16 +42,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "Clerk", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
     featured: true,
     link: "https://winbrellafabrics.com",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6hhk8LZW1V6h0mfOs9wBgnatvoeHTuc8MGdyN",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6UnbkJrX9jbJyWH8qsh1QKl26fOVYFM3kECZz",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6C4e2FDjkHF5M2NqOBtmQUhdGyp7LbTwfDPiA",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6cG2EwDLUCAzFEP0x382uHjsgptkOlSRZfQ95",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6ZCZFJ8GH6blSrFBjX0I74KRY21NCuEwGynkm",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6WLbplmDUpbZgFx2eQzit65h7vUE8XMGnV3PL",
-    ],
+    video: true,
+    desktopImages: ["/work/winbrella/desktop-1.jpg"],
+    mobileImages: ["/work/winbrella/phone-1.jpg"],
   },
   {
     id: "menupedia",
@@ -56,16 +59,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "PostgreSQL", "TypeScript", "Drizzle ORM", "Tailwind CSS", "Clerk"],
     featured: true,
     link: "https://menu-pedia.com",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6arEBhkOT8EJpl2U7DryNeo4S65AQ1KHFYfgt",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6LLVJP4HTpQsWwvaSBXVxiIHjChtYbKc7ODlP",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6yyUac6itp9XzaeP71OfEL2qj4B0RNbkQJIGF",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6wTl5NE0NEUSiHrD6tfKc0ZGxhykzjnbQJRuP",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6boRCDyv54Oe53XDuH1kr9RosdqA8vUGTfPFm",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6h0p99UW1V6h0mfOs9wBgnatvoeHTuc8MGdyN",
-    ],
+    video: true,
+    desktopImages: ["/work/menupedia/desktop-1.jpg"],
+    mobileImages: ["/work/menupedia/phone-1.jpg"],
   },
   {
     id: "hangflow",
@@ -80,16 +76,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "PostgreSQL", "Drizzle ORM", "TypeScript", "Tailwind CSS"],
     featured: true,
     link: "https://www.hangflow.org/en",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6OJMlmDKNKG6ckqyvRHalXJp5git4hIezrE2o",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6zkBcxesqKxupshmRtWILo36frlczNZM7DFHk",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6H75LW1CbAFpuQTcd0YD5lRSx3C7eLjKzW42P",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6Ar1xjEef48pv2jlJf3IMg9wBrLncisk0RoxD",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6Ap3CA3f48pv2jlJf3IMg9wBrLncisk0RoxDY",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6M0qkU8h4KC3usBz2P4nThki6NQbfSXJdgc58",
-    ],
+    video: true,
+    desktopImages: ["/work/hangflow/desktop-1.jpg"],
+    mobileImages: ["/work/hangflow/phone-1.jpg"],
   },
   {
     id: "tuzemen",
@@ -104,16 +93,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "Next-Intl", "PostgreSQL", "Tailwind CSS", "Drizzle ORM", "TypeScript"],
     featured: false,
     link: "https://www.tuzemengroup.com/en",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6IsWhBfdtZghsSzjUqFN95mVfWxr4J0Cyo8ic",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6L01EIOHTpQsWwvaSBXVxiIHjChtYbKc7ODlP",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6nAYTUQV6szxVLyhoRcTJr1SNUbPH7Kjp5B40",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp67AruEHFo8Fmc0PYWVtegwBa31LoivzqfAM4C",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6h0pSndW1V6h0mfOs9wBgnatvoeHTuc8MGdyN",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6LndylSHTpQsWwvaSBXVxiIHjChtYbKc7ODlP",
-    ],
+    video: true,
+    desktopImages: ["/work/tuzemen/desktop-1.jpg"],
+    mobileImages: ["/work/tuzemen/phone-1.jpg"],
   },
   {
     id: "hayat-goz",
@@ -126,6 +108,7 @@ export const projects: Project[] = [
       "Only free slots are shown, and the server checks again before saving, so two patients can’t book the same time. Staff manage doctors, services, working hours and days off from an admin panel.",
     ],
     tags: ["Next.js", "Next-Intl", "date-fns", "Zod", "TypeScript", "PostgreSQL", "Drizzle ORM", "Tailwind CSS"],
+    hidden: true,
     featured: false,
     link: "https://hayat-goz.vercel.app/en",
     desktopImages: [
@@ -150,6 +133,7 @@ export const projects: Project[] = [
       "Every AI answer is checked against a strict format before it is saved, so incomplete or malformed output never reaches a patient’s record. Each session can be reviewed and downloaded as a PDF, and the app can be installed on a phone or computer.",
     ],
     tags: ["Next.js", "PostgreSQL", "Clerk", "TypeScript", "Drizzle ORM", "Tailwind CSS"],
+    hidden: true,
     featured: false,
     link: "https://hastory.vercel.app",
     desktopImages: [
@@ -164,27 +148,23 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "qr-code",
-    title: "QR Code Generator",
-    sector: "Tool",
-    summary: "QR codes you can edit after printing, with scan counts and link-in-bio pages",
+    id: "detour",
+    title: "Detour",
+    sector: "Tool · Open source",
+    summary: "A free, open-source QR code maker: change where a code goes after it’s printed, and see its scans",
     highlight: "Editable after printing",
     content: [
-      "A printed QR code usually can’t be changed. This tool creates dynamic QR codes that point to a short link, so the destination can be edited after printing, and every scan is counted.",
-      "It also builds link-in-bio pages with custom colours and icons, and makes plain QR codes for text, links, email, phone, SMS and Wi-Fi. Users sign in with Google or GitHub to save and manage their codes.",
+      "A printed QR code usually can’t be changed. Detour points each code at a short link instead, so the destination can be changed after printing, from a menu PDF to an Instagram page to a link page, while the printed code stays the same.",
+      "Codes can open a link, a Wi-Fi network or a phone number, in the owner’s colours. Every scan is counted, with a chart of scans per day. Detour also builds link-in-bio pages. Users sign in with Google or GitHub to save and manage their codes, and the code is open source.",
     ],
-    tags: ["Next.js", "Next-Auth", "PostgreSQL", "TypeScript", "Drizzle ORM", "Tailwind CSS"],
+    tags: ["Next.js", "Auth.js", "PostgreSQL", "TypeScript", "Drizzle ORM", "Tailwind CSS"],
     featured: false,
-    link: "https://code-cooker.vercel.app",
-    desktopImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6Piv9tGhlmOLdBSMXptnZqxDECUzFJlhyV9ew",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6kdzZbmTtpZRUKJAd9hoFy6jwe8suDLXVHlzS",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6rEgMAqY4Q50MYnCatwXkTviSZldp98LDxchg",
-    ],
-    mobileImages: [
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6Bcyy0LqCJY8USG4eHir5AphZ0FomNQgWsbX9",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp6ZQFkZRGH6blSrFBjX0I74KRY21NCuEwGynkm",
-      "https://wch957nrmt.ufs.sh/f/ik8BkBvrcXp65SNLCu27BZMp03FJeIwV2TEr8l6HtdiOkNjG",
-    ],
+    link: "https://detour-vidakai.vercel.app",
+    video: true,
+    desktopImages: ["/work/detour/desktop-1.jpg"],
+    mobileImages: ["/work/detour/phone-1.jpg"],
   },
 ];
+
+/** The projects shown on the site. */
+export const projects = allProjects.filter((p) => !p.hidden);
