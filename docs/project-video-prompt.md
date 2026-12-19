@@ -13,7 +13,7 @@ Paste everything below the line into a new local session (any folder). Set `PROJ
 | tuzemen    | https://www.tuzemengroup.com/en |
 | hayat-goz  | https://hayat-goz.vercel.app/en |
 | hastory    | https://hastory.vercel.app |
-| qr-code    | https://code-cooker.vercel.app |
+| detour     | https://detour-vidakai.vercel.app |
 
 ---
 

@@ -15,7 +15,7 @@ Direction: warm grey and rust, huge serif capitals next to tiny mono labels, the
 3. **Projects list:** the intro line and every project (name, highlight, sector). The row under the pointer lights up and the others step back.
 4. **About:** a statement and three short paragraphs.
 5. **Process:** `studio.yml` types itself out; a 3D sphere of four rings (one per step) that leans towards the cursor and can be dragged; the steps in words.
-6. **Selected work** (the page turns ink): five projects, pictures in grain, a phone preview of each site following the cursor.
+6. **Selected work** (the page turns ink): Winbrella, Menupedia, Hangflow, Tüzemen and Detour, pictures in grain, a phone preview of each site following the cursor.
 7. **Studio designs and what's included:** a statement, four phone screens with parallax, the ten studio designs (each row opens its live demo; the repositories are still named template-01 … template-10) and the included list, the two timelines.
 8. **Footer** (petrol): curtain reveal, four circles, contact button, links.
 
@@ -49,7 +49,7 @@ The contact form now opens as a side card from the header's Contact button, the 
 2. **Hastory screenshot:** its first desktop screenshot shows the owner's name, and it is now the card picture on `/work`. It's kept out of the hero on purpose. Replace or blur it, or reorder that project's images.
 3. **Footer facts:** "Bursa, Turkey" and "English, Arabic, Turkish" come from the About text. Change them in `src/components/site/SiteFooter.tsx` if they move.
 4. **Colours:** ground, ink and petrol were chosen for Vidakai (not taken from the reference site). They're the first four tokens in `src/styles/globals.css`; changing them recolours the whole site.
-5. **Project clips:** a project with `video: true` plays its clips from `public/work/<id>/` in the hero, its work card, the cursor preview and the phone row; the others still show screenshots. Record the rest with `docs/project-video-prompt.md`. Winbrella, Hangflow, Menupedia and Tüzemen have clips so far.
+5. **Project clips:** a project with `video: true` plays its clips from `public/work/<id>/` in the hero, its work card, the cursor preview and the phone row; the others still show screenshots. Record the rest with `docs/project-video-prompt.md`. Winbrella, Hangflow, Menupedia, Tüzemen and Detour have clips so far.
 
 ## Before launch (unchanged)
 
