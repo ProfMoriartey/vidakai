@@ -281,12 +281,15 @@ html.is-leaving .site-footer {
    Aref Ruqaa (headings and the big and small statement words, via --font-display), Noto Naskh Arabic
    (smaller serif text) and IBM Plex Sans Arabic (text and labels). They load on Arabic pages only.
    Arabic has no capitals, so the big statements rely on size; letter-spacing is removed because
-   it pulls joined Arabic letters apart. */
+   it pulls joined Arabic letters apart.
+   The Latin fonts are named here without their fallback faces ("Instrument Serif Fallback" and the
+   like): those point at the system's Times New Roman and Arial, which carry Arabic letters on
+   Windows and macOS and would draw the Arabic before the Arabic fonts are reached. */
 html[lang="ar"] {
-  --font-display: var(--font-instrument), var(--font-ruqaa), "Times New Roman", serif;
-  --font-serif: var(--font-instrument), var(--font-naskh), "Times New Roman", serif;
-  --font-sans: var(--font-geist), var(--font-plex-arabic), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-plex-arabic), ui-monospace, monospace;
+  --font-display: "Instrument Serif", var(--font-ruqaa), "Times New Roman", serif;
+  --font-serif: "Instrument Serif", var(--font-naskh), "Times New Roman", serif;
+  --font-sans: "Geist", var(--font-plex-arabic), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", var(--font-plex-arabic), ui-monospace, monospace;
 }
 *:lang(ar) {
   letter-spacing: 0 !important;
