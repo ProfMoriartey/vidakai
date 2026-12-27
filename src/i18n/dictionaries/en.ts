@@ -88,6 +88,7 @@ export const en = {
     lead: "You run your business. These are handled for you.",
     items: [
       { title: "Design and build", body: "A new website or web app, from a studio design or from a blank sheet." },
+      { title: "Existing websites", body: "Already have one? It gets checked first. Then you get a straight answer: it can be taken over as it is, it needs repairs, or it’s better rebuilt." },
       { title: "Domain", body: "Registered, connected to your site and renewed on time." },
       { title: "SSL certificate", body: "Kept valid, so browsers don’t warn your visitors away." },
       { title: "Hosting", body: "Set up and managed. There’s no server for you to think about." },

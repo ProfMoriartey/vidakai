@@ -79,6 +79,7 @@ export const tr: Dictionary = {
     lead: "Siz işinizi yürütün. Bunlar sizin için halledilir.",
     items: [
       { title: "Tasarım ve geliştirme", body: "Bir stüdyo tasarımından ya da boş bir sayfadan yeni bir web sitesi veya web uygulaması." },
+      { title: "Mevcut siteler", body: "Zaten bir siteniz mi var? Önce incelenir. Sonra net bir yanıt alırsınız: olduğu gibi devralınabilir, onarım gerekir ya da yeniden yapılması daha iyidir." },
       { title: "Alan adı", body: "Kaydedilir, sitenize bağlanır ve zamanında yenilenir." },
       { title: "SSL sertifikası", body: "Geçerli tutulur; tarayıcılar ziyaretçilerinizi uyarıyla karşılamaz." },
       { title: "Barındırma", body: "Kurulur ve yönetilir. Düşünmeniz gereken bir sunucu olmaz." },
