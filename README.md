@@ -1,10 +1,10 @@
 # Vidakai Studio
 
-**The website of Vidakai Studio. Websites for your business, designed, built and launched, with one point of contact from brief to launch.**
+**The website of Vidakai Studio, a web service: your website, built, hosted and looked after, with one point of contact.**
 
 🔗 **Live:** [vidakai.com](https://vidakai.com)
 
-Vidakai Studio designs and builds websites and web apps for a wide range of businesses and organisations. A site can start from a ready-made template or be a custom build, with design, build, hosting and launch handled in one place. Arabic and other right-to-left languages are built in from the start.
+Vidakai Studio takes care of websites for businesses, organisations and people: design and build, domain, SSL, hosting, updates, fixes and content changes. A site can start from a studio design or be a custom build. Arabic and other right-to-left languages are built in from the start.
 
 ## Work
 

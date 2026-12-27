@@ -11,7 +11,7 @@ import { reducedMotion } from "~/lib/motion";
 import Logo from "./Logo";
 
 /**
- * Fixed header. Light over the hero film, then it takes the page colour.
+ * Fixed header. Light over the hero film and the footer; elsewhere it takes the page colour.
  * On every page it comes down from above the screen in cascade: the logo first,
  * then the entries left to right, Contact and the languages last. The home page waits for its intro.
  */
@@ -23,14 +23,12 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
-  // light over the hero
+  // light over the hero and the footer
   useEffect(() => {
     const hero = document.getElementById("hero");
-    if (!hero) {
-      setOverDark(false);
-      return;
-    }
-    const check = () => setOverDark(window.scrollY < hero.offsetHeight - 24);
+    const footer = document.querySelector(".site-footer");
+    const check = () =>
+      setOverDark((!!hero && window.scrollY < hero.offsetHeight - 24) || (!!footer && footer.getBoundingClientRect().top < 24));
     check();
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);

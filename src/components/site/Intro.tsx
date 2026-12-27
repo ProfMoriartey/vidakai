@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { decode, pixelDissolve, reducedMotion } from "~/lib/motion";
 import { site } from "~/data/site";
+import Logo from "./Logo";
 
 const KEY = "vk-intro-seen";
 
@@ -11,8 +12,8 @@ const KEY = "vk-intro-seen";
 const boot = `try{if(sessionStorage.getItem("${KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-skip")}else{document.documentElement.classList.add("intro-running")}}catch(e){document.documentElement.classList.add("intro-skip")}`;
 
 /**
- * First visit of a session: the screen is ink, the four dots arrive, the name types
- * itself out, then the ink dissolves in loose 3px grain onto the hero.
+ * First visit of a session: the screen is ink, the four dots arrive and give way to the mark, the name
+ * types itself out, then the ink dissolves in loose 3px grain onto the hero.
  */
 export default function Intro() {
   const root = useRef<HTMLDivElement>(null);
@@ -35,7 +36,9 @@ export default function Intro() {
     let cancelled = false;
     void (async () => {
       el.classList.add("is-dots");
-      await new Promise((r) => setTimeout(r, 450));
+      await new Promise((r) => setTimeout(r, 750));
+      el.classList.add("is-mark");
+      await new Promise((r) => setTimeout(r, 350));
       if (name.current) await decode(name.current, site.name.toUpperCase(), 900);
       await new Promise((r) => setTimeout(r, 500));
       if (cancelled) return;
@@ -60,9 +63,12 @@ export default function Intro() {
       <script dangerouslySetInnerHTML={{ __html: boot }} />
       <div ref={root} className="intro" aria-hidden="true">
         <span className="intro-mark">
-          {[0, 1, 2, 3].map((i) => (
-            <i key={i} style={{ "--i": i } as React.CSSProperties} />
-          ))}
+          <span className="intro-dots">
+            {[0, 1, 2, 3].map((i) => (
+              <i key={i} style={{ "--i": i } as React.CSSProperties} />
+            ))}
+          </span>
+          <Logo />
         </span>
         <span ref={name} className="mono intro-name" />
       </div>

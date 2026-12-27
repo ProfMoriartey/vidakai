@@ -21,6 +21,7 @@ export const site: {
 
 // Labels are in the dictionaries under nav.
 export const navLinks = [
+  { key: "services", href: "/#services" },
   { key: "work", href: "/work" },
   { key: "process", href: "/#process" },
   { key: "about", href: "/#about" },

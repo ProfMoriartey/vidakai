@@ -1,6 +1,6 @@
 # Handover: Vidakai Studio redesign (editorial motion)
 
-Last updated: 2026-11-30. Work is on the `redesign` branch, which also holds the spec (`docs/redesign-spec.md`). `main` still has the previous "Drawing Set" design, which is saved as the `template-08` repository.
+Last updated: 2026-12-27 (new positioning: a web service, not only design; new logo; Services section). Work is on the `redesign` branch, which also holds the spec (`docs/redesign-spec.md`). `main` still has the previous "Drawing Set" design, which is saved as the `template-08` repository.
 
 ## Status
 
@@ -10,14 +10,15 @@ Direction: warm grey and rust, huge serif capitals next to tiny mono labels, the
 
 ## Home page, top to bottom
 
-1. **Intro** (first visit of a session only): ink screen, four dots arrive, the name types itself, then the ink dissolves in pixel grain.
+1. **Intro** (first visit of a session only): ink screen, four dots arrive and give way to the logo, the name types itself, then the ink dissolves in pixel grain.
 2. **Hero:** the five client sites (Winbrella, Menupedia, Hangflow, Tüzemen, Detour) as clips (or screenshots, for projects without `video: true` in `src/data/projects.ts`) under a dark wash, changing every 6.5s in a diagonal pixel wave (phone screenshots on phones). The four process steps sit around the title as labels; hovering one opens a plate with its duration and description. A "Now showing" card counts down to the next slide and links to that project; hovering it pauses the countdown.
 3. **Projects list:** the intro line and every project (name, highlight, sector). The row under the pointer lights up and the others step back.
 4. **About:** a statement and three short paragraphs.
-5. **Process:** `studio.yml` types itself out; a 3D sphere of four rings (one per step) that leans towards the cursor and can be dragged; the steps in words.
-6. **Selected work** (the page turns ink): Winbrella, Menupedia, Hangflow, Tüzemen and Detour, pictures in grain, a phone preview of each site following the cursor.
-7. **Studio designs and what's included:** a statement, four phone screens with parallax, the ten studio designs (each row opens its live demo; the repositories are still named template-01 … template-10) and the included list, the two timelines.
-8. **Footer** (petrol): curtain reveal, four circles, contact button, links.
+5. **Services:** what's taken care of, one row each (`services` in the dictionaries). Check that every row is really offered before adding one.
+6. **Process** (Brief, Build, Launch, Care): `studio.yml` types itself out; a 3D sphere of four rings (one per step) that leans towards the cursor and can be dragged; the steps in words.
+7. **Selected work** (the page turns ink): Winbrella, Menupedia, Hangflow, Tüzemen and Detour, pictures in grain, a phone preview of each site following the cursor.
+8. **Studio designs and what's included:** a statement, four phone screens with parallax, the ten studio designs (each row opens its live demo; the repositories are still named template-01 … template-10) and the included list, the two timelines.
+9. **Footer** (petrol): curtain reveal, four circles, contact button, links.
 
 The contact form now opens as a side card from the header's Contact button, the footer button, or any link to `#contact`.
 

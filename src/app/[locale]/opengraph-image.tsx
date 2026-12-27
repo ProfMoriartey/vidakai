@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { MARK, MARK_VIEWBOX } from "~/components/site/Logo";
 import { site } from "~/data/site";
 import { defaultLocale, localeInfo, locales } from "~/i18n/config";
 import { getDictionary } from "~/i18n/dictionaries";
@@ -35,7 +36,14 @@ export default async function Image({ params }: Props) {
           outline: "1px solid rgba(110,31,19,0.35)",
         }}
       >
-        <div style={{ display: "flex", fontSize: 32, color: "#6e1f13" }}>{site.name}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 32, color: "#6e1f13" }}>
+          <svg width="84" height="72" viewBox={MARK_VIEWBOX}>
+            {MARK.map((d) => (
+              <path key={d} d={d} fill="#6e1f13" />
+            ))}
+          </svg>
+          {site.name}
+        </div>
         <div style={{ display: "flex", fontSize: 76, fontWeight: 400, lineHeight: 1, maxWidth: 1000, textTransform: "uppercase", fontFamily: "serif" }}>
           {t.meta.ogTitle}
         </div>
