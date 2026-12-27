@@ -3,13 +3,13 @@ import type { Dictionary } from "./en";
 // Turkish. Visitors are addressed formally (siz). Same shape as en.ts; see the notes there.
 export const tr: Dictionary = {
   meta: {
-    title: "İşletmeniz için web siteleri",
+    title: "Web siteniz, kurulumundan bakımına",
     description:
-      "Her türden işletme ve kuruluş için web siteleri ve web uygulamaları: tasarım, geliştirme, barındırma ve bakım.",
+      "İşletmeler, kuruluşlar ve kişiler için web hizmeti: web sitenizin tasarımı, geliştirilmesi, barındırılması ve bakımı, alan adından son güncellemeye kadar.",
     workDescription: "{name} tarafından tasarlanıp geliştirilen web siteleri ve web uygulamaları.",
-    ogAlt: "Vidakai Studio: işletmeniz için tasarlanan, geliştirilen ve yayına alınan web siteleri",
-    ogTitle: "İşletmenize özel web siteleri: tasarım, geliştirme ve yayın",
-    ogTagline: "Tasarım · Geliştirme · Barındırma · Yayın",
+    ogAlt: "Vidakai Studio: web sitenizin kurulumu, barındırması ve bakımı",
+    ogTitle: "Web sitenizin kurulumu, barındırması ve bakımı",
+    ogTagline: "Tasarım · Barındırma · Alan adı · Bakım",
   },
   common: {
     skip: "İçeriğe geç",
@@ -19,6 +19,7 @@ export const tr: Dictionary = {
   },
   nav: {
     main: "Ana menü",
+    services: "Hizmetler",
     work: "Projeler",
     process: "Süreç",
     about: "Hakkında",
@@ -33,24 +34,24 @@ export const tr: Dictionary = {
       body: "Her şey işletmeniz, müşterileriniz ve sitenin ne yapması gerektiği üzerine bir sohbetle başlar. Logonuzu, fotoğraflarınızı ve metinlerinizi gönderirsiniz ya da metinleri yazmak için destek alırsınız.",
     },
     {
-      title: "Tasarım",
-      duration: "2–3. gün",
-      body: "Tasarım, işletme türünüze uygun stüdyo tasarımlarından birinden ya da özel bir proje için boş bir sayfadan başlar. Sayfaları geliştirilmeden önce görürsünüz.",
-    },
-    {
       title: "Geliştirme",
-      duration: "3–6. gün",
-      body: "Site önce telefon için geliştirilir ve içeriğinizle doldurulur. Siteyi size özel bir bağlantı üzerinden incelersiniz.",
+      duration: "2–6. gün",
+      body: "Site, işletme türünüze uygun bir stüdyo tasarımından ya da boş bir sayfadan başlar. Önce sayfaları görür, sonra biten siteyi size özel bir bağlantı üzerinden incelersiniz.",
     },
     {
       title: "Yayın",
       duration: "7. gün",
-      body: "Site, barındırması kurulmuş olarak kendi alan adınızda yayına girer ve nasıl güncelleyeceğiniz size gösterilir.",
+      body: "Site, barındırması ve SSL sertifikası hazır olarak kendi alan adınızda yayına girer.",
+    },
+    {
+      title: "Bakım",
+      duration: "Sonrasında hep",
+      body: "Alan adı yenilenir, sertifika geçerli kalır, güncellemeler yapılır, sorunlar giderilir. Siz işinize bakarsınız.",
     },
   ],
   hero: {
-    title: ["İşletmenize özel web siteleri:", "tasarım, geliştirme ve yayın."],
-    labels: "Bir proje nasıl ilerler",
+    title: ["Web sitenizin kurulumu,", "barındırması ve bakımı."],
+    labels: "Nasıl çalışır",
     scroll: "Seçilmiş işler ↓",
     nowShowing: "Şu an gösterilen",
     viewProject: "Projeyi gör",
@@ -62,26 +63,38 @@ export const tr: Dictionary = {
   },
   about: {
     heading: "Stüdyo hakkında",
-    statementLabel:
-      "Her site önce telefon için tasarlanır, kendi alan adınızda yayına alınır ve yayından sonra da bakımı sürer.",
+    statementLabel: "Artık zor olan web sitesi yapmak değil, ona bakmak.",
     statement: [
-      ["Her site önce telefon", { small: "için" }, "tasarlanır,"],
-      ["kendi alan adınızda yayına alınır", { small: "ve" }],
-      ["yayından sonra da bakımı sürer."],
+      [{ small: "Artık" }, "zor olan web sitesi yapmak", { small: "değil," }],
+      ["ona bakmak."],
     ],
     paragraphs: [
-      "Vidakai Studio, her türden işletme ve kuruluş için web siteleri ve web uygulamaları tasarlar ve geliştirir.",
-      "Yapılan işler arasında Türkiye ve Finlandiya’daki müşteriler için yayında olan siteler, 53’ten fazla ülkeden alıcıların kullandığı bir katalog ve klinikler için demolar var.",
-      "Bursa merkezli stüdyo, hem yurt içindeki hem de yurt dışındaki müşterilerle çalışır. Projeler Arapça, İngilizce ya da Türkçe yürütülür; sağdan sola yazılan Arapça siteler en baştan doğru şekilde kurulur.",
+      "Yapay zekâ artık dakikalar içinde bir web sitesi tasarlayabiliyor. Asıl iş ondan sonra başlıyor: alan adı, barındırma, sertifika, güncellemeler ve site çalışmadığında arayacağınız biri.",
+      "Vidakai Studio, kişiler, şirketler ve kuruluşlar için bunların hepsini üstlenen bir web hizmetidir. Tasarım bunun bir parçası; yayından sonraki her şey de öyle.",
+      "Yayındaki işler arasında Türkiye ve Finlandiya’daki müşterilerin siteleri ve 53’ten fazla ülkeden alıcıların kullandığı bir katalog var. Bursa merkezli stüdyo Arapça, İngilizce ve Türkçe çalışır.",
+    ],
+  },
+  services: {
+    heading: "Sizin için üstlenilenler",
+    lead: "Siz işinizi yürütün. Bunlar sizin için halledilir.",
+    items: [
+      { title: "Tasarım ve geliştirme", body: "Bir stüdyo tasarımından ya da boş bir sayfadan yeni bir web sitesi veya web uygulaması." },
+      { title: "Alan adı", body: "Kaydedilir, sitenize bağlanır ve zamanında yenilenir." },
+      { title: "SSL sertifikası", body: "Geçerli tutulur; tarayıcılar ziyaretçilerinizi uyarıyla karşılamaz." },
+      { title: "Barındırma", body: "Kurulur ve yönetilir. Düşünmeniz gereken bir sunucu olmaz." },
+      { title: "Yayında kalma", body: "Site kapanırsa ya da bir şey bozulursa sizin için düzeltilir." },
+      { title: "Güncellemeler", body: "Sitenin arkasındaki yazılım güncel tutulur." },
+      { title: "Değişiklikler", body: "Yeni fotoğraflar, fiyatlar, saatler ya da sayfalar: gönderin, site güncellensin." },
+      { title: "Yapay zekâ", body: "Örneğin sık sorulan soruları yanıtlayan bir asistan ya da tekrarlanan ofis işlerinde destek." },
     ],
   },
   process: {
-    heading: "Süreç: ilk görüşmeden yayına",
+    heading: "Süreç: ilk görüşmeden sürekli bakıma",
     note: "Özel projeler daha uzun sürer; plan ilk görüşmede birlikte belirlenir.",
   },
   manifest: {
     source: `# studio.yml
-# burada bir web sitesi böyle yapılır
+# burada bir web sitesi böyle yapılır ve ayakta tutulur
 
 studio:
   name: Vidakai Studio
@@ -94,20 +107,26 @@ offer:
 
 steps:
   - görüşme     # 1. gün
-  - tasarım     # 2–3. gün
-  - geliştirme  # 3–6. gün
+  - geliştirme  # 2–6. gün
   - yayın       # 7. gün
+  - bakım       # sonrasında hep
+
+care:
+  - alan adı ve ssl yenileme
+  - barındırma
+  - güncellemeler ve onarım
+  - içerik değişiklikleri
 
 included:
-  - tasarım, geliştirme, barındırma, yayın
+  - tasarım, geliştirme, barındırma, bakım
   - telefon, tablet, masaüstü
   - iletişim formu, e-posta, whatsapp
   - başlıklar, açıklamalar, site haritası
   - istek üzerine arapça ve rtl
 
-contact: tek muhatap, görüşmeden yayına`,
+contact: baştan sona tek muhatap`,
     summary:
-      "Vidakai Studio, Bursa, Türkiye. Diller: İngilizce, Arapça, Türkçe. Stüdyo tasarımı 1 haftadan, özel proje 3 haftadan itibaren. Adımlar: görüşme, tasarım, geliştirme, yayın.",
+      "Vidakai Studio, Bursa, Türkiye. Diller: İngilizce, Arapça, Türkçe. Stüdyo tasarımı 1 haftadan, özel proje 3 haftadan itibaren. Adımlar: görüşme, geliştirme, yayın, bakım. Bakım; alan adı ve SSL yenilemeyi, barındırmayı, güncellemeleri, onarımı ve içerik değişikliklerini kapsar.",
   },
   work: {
     selected: "Seçilmiş işler",
@@ -144,14 +163,14 @@ contact: tek muhatap, görüşmeden yayına`,
     liveDemo: "Canlı demo",
     includedHeading: "Neler dahil",
     included: [
-      "Tasarım, geliştirme, barındırma ve yayın tek elden",
+      "Tasarım, geliştirme, barındırma ve bakım tek elden",
       "Telefonda, tablette ve masaüstünde çalışır",
       "İletişim formu, e-posta ve WhatsApp düğmeleri",
       "Her talep doğrudan e-postanıza gelir",
       "İsteğe bağlı: müşteri yazdığında anında Telegram bildirimi",
       "Temel arama motoru ayarları: başlıklar, açıklamalar, site haritası",
       "İstek üzerine Arapça ve diğer sağdan sola diller",
-      "Alan adı ve barındırma sizin için kurulur",
+      "Alan adı, SSL ve barındırma sizin için kurulur ve takip edilir",
     ],
     timelines: [
       { label: "Stüdyo tasarımı", value: "1 haftadan itibaren" },
@@ -180,12 +199,12 @@ contact: tek muhatap, görüşmeden yayına`,
     "template-10": { title: "Perde", summary: "Bir pencereye asıp açıp kapatabileceğiniz kumaşlar" },
   },
   contact: {
-    title: ["Web sitenize", "başlayın."],
-    lead: "İşletmenizi ve sitenin ne yapması gerektiğini anlatın. Her mesaja kişisel olarak yanıt verilir.",
+    title: ["Web siteniz", "emin ellerde."],
+    lead: "İşletmenizi ve web sitenizden ne beklediğinizi anlatın. Her mesaja kişisel olarak yanıt verilir.",
     email: "E-posta",
     name: "Adınız*",
     emailField: "E-posta*",
-    message: "İşletmeniz ve ihtiyacınız olan site hakkında*",
+    message: "İşletmeniz ve ihtiyacınız hakkında*",
     send: "Mesajı gönder",
     sending: "Gönderiliyor…",
     sent: "Mesaj gönderildi.",
@@ -205,7 +224,7 @@ contact: tek muhatap, görüşmeden yayına`,
     },
   },
   footer: {
-    cta: ["Web sitenize", "başlayın."],
+    cta: ["Web siteniz", "emin ellerde."],
     index: "Sayfalar",
     home: "Ana sayfa",
     contact: "İletişim",

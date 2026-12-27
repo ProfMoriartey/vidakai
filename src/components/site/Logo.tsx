@@ -1,54 +1,19 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { reducedMotion } from "~/lib/motion";
-
-// The mark: four dots, one per step of the process, on their own 6×2 grid.
-// On hover they walk one column to the right, again and again, wrapping round.
-const DOTS: [number, number][] = [
-  [0, 1],
-  [1, 0],
-  [3, 1],
-  [4, 0],
+// The mark: a V and a K sharing one stroke, in three pieces. Also in public/icon.svg and the share image.
+export const MARK_VIEWBOX = "0 17 256 220";
+export const MARK = [
+  "M5 76H77.5L41 139Z",
+  "M130 22H208.5L91 229L52 160Z",
+  "M135 159.5H170C208 159.5 236 194 249.5 231H172Z",
 ];
-const COLS = 6;
-const ROWS = 2;
-const CELL = 4.2;
 
+/** The mark in the colour of the text around it. Hovering the link it sits in draws the two outer pieces in against the stroke. */
 export default function Logo({ className = "" }: { className?: string }) {
-  const [step, setStep] = useState(0);
-  const timer = useRef<number | null>(null);
-
-  const start = () => {
-    if (reducedMotion()) return;
-    stop(false);
-    setStep((s) => s + 1);
-    timer.current = window.setInterval(() => setStep((s) => s + 1), 520);
-  };
-  const stop = (reset = true) => {
-    if (timer.current) window.clearInterval(timer.current);
-    timer.current = null;
-    if (reset) setStep(0);
-  };
-  useEffect(() => () => stop(false), []);
-
   return (
-    <span className={`logo ${className}`} onMouseEnter={start} onMouseLeave={() => stop()} aria-hidden="true">
-      <svg viewBox={`0 0 ${COLS * CELL} ${ROWS * CELL}`} className="logo-mark">
-        {DOTS.map(([c, r], i) => {
-          const col = (c + step) % COLS;
-          const row = (r + Math.floor((c + step) / COLS)) % ROWS;
-          return (
-            <rect
-              key={i}
-              x={0}
-              y={0}
-              width={CELL * 0.62}
-              height={CELL * 0.62}
-              style={{ transform: `translate(${col * CELL}px, ${row * CELL}px)` }}
-            />
-          );
-        })}
+    <span className={`logo ${className}`} aria-hidden="true">
+      <svg viewBox={MARK_VIEWBOX} className="logo-mark">
+        {MARK.map((d) => (
+          <path key={d} d={d} />
+        ))}
       </svg>
     </span>
   );

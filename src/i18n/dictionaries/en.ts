@@ -11,13 +11,13 @@ export type StatementLine = (string | { small: string })[];
 // {name} style placeholders are filled with fmt() from ~/i18n/format.
 export const en = {
   meta: {
-    title: "Websites for your business",
+    title: "Websites, built and looked after",
     description:
-      "Websites and web apps for a wide range of businesses and organisations: designed, built, hosted and maintained.",
+      "A web service for businesses, organisations and people: websites designed, built, hosted and looked after, from the domain to the last update.",
     workDescription: "Websites and web apps designed and built by {name}.",
-    ogAlt: "Vidakai Studio: websites for your business, designed, built and launched",
-    ogTitle: "Websites for your business, designed, built and launched",
-    ogTagline: "Design · Build · Hosting · Launch",
+    ogAlt: "Vidakai Studio: your website, built, hosted and looked after",
+    ogTitle: "Your website, built, hosted and looked after",
+    ogTagline: "Design · Hosting · Domain · Care",
   },
   common: {
     skip: "Skip to content",
@@ -27,6 +27,7 @@ export const en = {
   },
   nav: {
     main: "Main",
+    services: "Services",
     work: "Work",
     process: "Process",
     about: "About",
@@ -34,7 +35,7 @@ export const en = {
     menu: "Menu",
     close: "Close",
   },
-  // Brief, Design, Build, Launch: the hero labels, the sphere, the footer circles and the process list.
+  // Brief, Build, Launch, Care: the hero labels, the sphere, the footer circles and the process list.
   steps: [
     {
       title: "Brief",
@@ -42,24 +43,24 @@ export const en = {
       body: "It starts with a conversation about your business, your customers and what the site has to do. You send your logo, photos and text, or get help writing them.",
     },
     {
-      title: "Design",
-      duration: "Days 2–3",
-      body: "The design starts from one of the studio designs for your kind of business, or from a blank sheet for a custom build. You see the pages before they’re built.",
-    },
-    {
       title: "Build",
-      duration: "Days 3–6",
-      body: "The site is built phone-first and filled with your content. You review it on a private link.",
+      duration: "Days 2–6",
+      body: "The site starts from a studio design for your kind of business, or from a blank sheet. You see the pages first, then review the finished site on a private link.",
     },
     {
       title: "Launch",
       duration: "Day 7",
-      body: "The site goes live on your domain, with hosting set up, and you’re shown how to update it.",
+      body: "The site goes live on your own domain, with hosting and SSL already set up.",
+    },
+    {
+      title: "Care",
+      duration: "From then on",
+      body: "The domain gets renewed, the certificate stays valid, updates are made and problems are fixed. You get on with your business.",
     },
   ],
   hero: {
-    title: ["Websites for your business,", "designed, built and launched."],
-    labels: "How a project runs",
+    title: ["Your website, built,", "hosted and looked after."],
+    labels: "How it works",
     scroll: "Selected work ↓",
     nowShowing: "Now showing",
     viewProject: "View project",
@@ -71,27 +72,39 @@ export const en = {
   },
   about: {
     heading: "About the studio",
-    statementLabel:
-      "Every site is designed for phones first, launched on your own domain, and looked after once it’s live.",
+    statementLabel: "Making a website is no longer the hard part. Looking after it is.",
     statement: [
-      ["Every site is designed", { small: "for" }, "phones first,"],
-      ["launched", { small: "on" }, "your own domain,", { small: "and" }],
-      ["looked after once it’s live."],
+      ["Making a website", { small: "is no longer" }, "the hard part."],
+      ["Looking after it is."],
     ] as StatementLine[],
     paragraphs: [
-      "Vidakai Studio designs and builds websites and web apps for a wide range of businesses and organisations.",
-      "The work includes live sites for clients in Turkey and Finland, a catalogue used by buyers in 53+ countries, and demos for clinics.",
-      "Based in Bursa, Turkey, the studio works with clients locally and abroad. Projects are handled in Arabic, English or Turkish, and Arabic right-to-left sites are built properly from the start.",
+      "AI can design a website in minutes now. What comes after is the real work: the domain, the hosting, the certificate, the updates, and someone to call when it stops working.",
+      "Vidakai Studio is a web service that takes all of that on, for a person, a company or an organisation. Design is part of it. So is everything after launch.",
+      "Live work includes sites for clients in Turkey and Finland and a catalogue used by buyers in 53+ countries. Based in Bursa, Turkey, the studio works in Arabic, English and Turkish.",
+    ],
+  },
+  services: {
+    heading: "What’s taken care of",
+    lead: "You run your business. These are handled for you.",
+    items: [
+      { title: "Design and build", body: "A new website or web app, from a studio design or from a blank sheet." },
+      { title: "Domain", body: "Registered, connected to your site and renewed on time." },
+      { title: "SSL certificate", body: "Kept valid, so browsers don’t warn your visitors away." },
+      { title: "Hosting", body: "Set up and managed. There’s no server for you to think about." },
+      { title: "Staying online", body: "If the site goes down or something breaks, it gets fixed for you." },
+      { title: "Updates", body: "The software behind the site is kept up to date." },
+      { title: "Changes", body: "New photos, prices, hours or pages: send them, and the site is updated." },
+      { title: "AI features", body: "For example, an assistant that answers common questions, or help with repeated office work." },
     ],
   },
   process: {
-    heading: "Process: from brief to launch",
+    heading: "Process: from the first brief to ongoing care",
     note: "Custom builds take longer; the plan is agreed in the brief.",
   },
   // The studio as a config file. Keys stay in English (it reads as code); comments and values are translated.
   manifest: {
     source: `# studio.yml
-# how a website gets made here
+# how a website gets made and kept running here
 
 studio:
   name: Vidakai Studio
@@ -104,20 +117,26 @@ offer:
 
 steps:
   - brief     # day 1
-  - design    # days 2–3
-  - build     # days 3–6
+  - build     # days 2–6
   - launch    # day 7
+  - care      # from then on
+
+care:
+  - domain and ssl renewals
+  - hosting
+  - updates and fixes
+  - changes to your content
 
 included:
-  - design, build, hosting, launch
+  - design, build, hosting, care
   - phones, tablets, desktops
   - contact form, email, whatsapp
   - titles, descriptions, sitemap
   - arabic and rtl on request
 
-contact: one point, brief to launch`,
+contact: one point, start to finish`,
     summary:
-      "Vidakai Studio, Bursa, Turkey. Languages: English, Arabic, Turkish. Studio design from 1 week, custom build from 3 weeks. Steps: brief, design, build, launch.",
+      "Vidakai Studio, Bursa, Turkey. Languages: English, Arabic, Turkish. Studio design from 1 week, custom build from 3 weeks. Steps: brief, build, launch, care. Care covers domain and SSL renewals, hosting, updates, fixes and content changes.",
   },
   work: {
     selected: "Selected work",
@@ -154,14 +173,14 @@ contact: one point, brief to launch`,
     liveDemo: "Live demo",
     includedHeading: "What’s included",
     included: [
-      "Design, build, hosting and launch in one place",
+      "Design, build, hosting and care in one place",
       "Works on phones, tablets and desktops",
       "Contact form, plus email and WhatsApp buttons",
       "Each enquiry sent straight to your email",
       "Optional: an instant Telegram message when a customer writes",
       "Basic search setup: titles, descriptions, sitemap",
       "Arabic and other right-to-left languages on request",
-      "Domain and hosting set up for you",
+      "Domain, SSL and hosting set up and looked after",
     ],
     // No prices are shown anywhere on the site.
     timelines: [
@@ -192,12 +211,12 @@ contact: one point, brief to launch`,
     "template-10": { title: "Curtains", summary: "Fabrics you can hang and draw at a window" },
   } as Record<string, { title: string; summary: string }>,
   contact: {
-    title: ["Start your", "website."],
-    lead: "Describe your business and what the site needs to do. Every message gets a personal reply.",
+    title: ["Your website,", "taken care of."],
+    lead: "Describe your business and what you need from your website. Every message gets a personal reply.",
     email: "Email",
     name: "Your name*",
     emailField: "Email*",
-    message: "About your business and the site you need*",
+    message: "About your business and what you need*",
     send: "Send message",
     sending: "Sending…",
     sent: "Message sent.",
@@ -218,7 +237,7 @@ contact: one point, brief to launch`,
     },
   },
   footer: {
-    cta: ["Start your", "website."],
+    cta: ["Your website,", "taken care of."],
     index: "Index",
     home: "Home",
     contact: "Contact",

@@ -1,6 +1,6 @@
 ---
 name: Vidakai Studio
-description: Websites for your business, designed, built and launched.
+description: Your website, built, hosted and looked after.
 colors:
   ground: "#b8b4ae"
   ground-deep: "#aaa59e"
@@ -87,7 +87,9 @@ Durations: hover 0.3s, panel 0.6s, text rise 1s, pixel reveal 0.85s (hero 1.1s),
 
 ## Components
 
-- **Header:** fixed, transparent; light over the hero, page colour elsewhere. Comes down in cascade on every page. The logo's four dots (one per process step) walk across their grid on hover.
+- **Header:** fixed, transparent; light over the hero, page colour elsewhere. Comes down in cascade on every page. On hover the logo's two outer pieces move against its main stroke.
+- **Logo:** the VK mark (`Logo.tsx`), always one flat colour: ink on ground, light on ink, petrol or the hero. The same paths are in `public/icon.svg` and the share image. Don't redraw, outline or mirror it, also on Arabic pages.
+- **Walking dots:** four dots, one per process step, walking without stopping (`WalkingDots.tsx`). They stand for work that keeps running: the Services section, and the start of the intro. They are not the logo.
 - **Contact card:** opens from any `data-contact` element or `#contact` link. Page blurs and darkens; card slides in from the right.
 - **Footer:** the page lifts off it like a curtain; four dashed circles (the process steps) grow in.
 - **Buttons:** `.btn-ink` (filled), `.btn-line` (outline), `.btn-light` (on ink/accent). Small, square, mono uppercase.
